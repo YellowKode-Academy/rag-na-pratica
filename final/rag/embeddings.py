@@ -1,7 +1,9 @@
 """Cap. 4: embeddings locais com LSA (TF-IDF reduzido por SVD). Roda offline, só com numpy.
 
-Não é um modelo neural. É análise semântica latente (Deerwester et al., 1990): aprende quais
-termos andam juntos NESTE corpus. Pedaços de 4 letras ajudam com plural e conjugação.
+Não é um modelo neural. É a técnica da análise semântica latente (Deerwester et al., 1990), que
+só junta termos que andam juntos quando o SVD reduz a matriz. No corpus do livro não reduz: o SVD
+entrega no máximo um eixo por trecho (63 na bancada, 60 no sistema), e com todos os eixos a ordem
+é a do TF-IDF de termos e pedaços. Pedaços de 4 letras ajudam com plural e conjugação.
 """
 import math
 from collections import Counter
@@ -40,7 +42,7 @@ class LSA:
             df[[self.vocab[a] for a in c]] += 1
         self.idf = np.log((1 + len(textos)) / (1 + df)) + 1
         _, _, vh = np.linalg.svd(self._tfidf(contagens), full_matrices=False)
-        self.base = vh[: self.dimensoes].T  # cada coluna é um "tema" latente
+        self.base = vh[: self.dimensoes].T  # cada coluna é um eixo do SVD
         return self
 
     def embutir(self, textos: list[str]) -> np.ndarray:
