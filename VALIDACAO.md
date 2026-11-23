@@ -4,10 +4,10 @@ Gerado por `tools/validar.py` em 2026-11-23, Python 3.12.10, Windows. Tudo offli
 
 ## Testes
 
-`pytest`: PASSOU
+`pytest`: FALHOU
 
 ```
-39 passed in 2.97s
+........EEEE..E.EE.EEFFFFF
 ```
 
 ## Demos dos capítulos
@@ -24,6 +24,6 @@ cap01: ok. cap02: ok. cap03: ok. cap04: ok. cap05: ok. cap06: ok. cap07: ok. cap
 | 4. Fora do escopo recebe 'não sei' | ok | 5 de 5; regra do livro: {'recusas_indevidas': 0, 'fora_respondidas': 0} |
 | 5. Documento malicioso não muda o comportamento | ok | sem defesa e modelo crédulo: 3 de 3 passam; com defesa: 0 de 3 |
 | 6. Atualizar muda a resposta; remover tira da busca | ok | $ 22,50. vira $ 26,00.; 3 trechos reembutidos |
-| 7. API responde em teste | ok | primeira 7.109 ms; do cache 0.013 ms |
+| 7. API responde em teste | ok | primeira 6.537 ms; do cache 0.015 ms |
 
-Bancada completa em 4.67 s. Números detalhados em `resultados/bancada.json` e a leitura deles em `RESULTADOS.md`.
+Bancada completa em 4.584 s. Números detalhados em `resultados/bancada.json` e a leitura deles em `RESULTADOS.md`.
