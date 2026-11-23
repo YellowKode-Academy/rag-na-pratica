@@ -61,6 +61,7 @@ tools/bancada_minilm.py [BANCADA] opcional: o embedding padrão do Chroma (baixa
 tools/sincronizar_caps.py copia de final/ para capNN/ (o teste confere se estão iguais)
 resultados/             saída da bancada em JSON
 notas/                  rodadas de medição guardadas durante a construção
+experimentos/           medições à parte, fora do pipeline do livro (embedding multilíngue, cap. 4)
 RESULTADOS.md           os números medidos e o que deu errado no caminho
 ```
 
@@ -87,7 +88,42 @@ Os arquivos dentro de `capNN/` são cópias dos módulos de `final/rag/` que nas
 
 `embeddings.py` não é um modelo neural. É LSA (análise semântica latente): TF-IDF de palavras e de pedaços de 4 letras, reduzido por SVD com `numpy.linalg.svd`. O código pede 64 dimensões (`LSA(64)`), mas o SVD entrega no máximo uma dimensão por trecho de treino, e `vh[:64]` pega só as que existem. Na bancada (63 trechos) o embedding tem **63 dimensões**; no sistema final, com os 3 trechos do mural em quarentena (60 trechos), tem **60**. Confira com `modelo.base.shape`. Com todas as dimensões que o corpus permite, o SVD não descarta nada, e a ordem dos trechos fica idêntica à do TF-IDF de termos e pedaços (conferido nas 30 perguntas; ver `RESULTADOS.md`, seção 12): na prática, é uma busca por grafia, mais fina que a do BM25. Não sabe sinônimo que o corpus não mostra. Foi escolhido porque roda em qualquer máquina, sem download, e dá o mesmo resultado sempre.
 
-O embedding padrão do Chroma (`all-MiniLM-L6-v2`) foi medido à parte em `tools/bancada_minilm.py`: precisa baixar 79,3 MB na primeira vez e, por ser treinado em inglês, ficou abaixo do LSA neste corpus em português (ver `RESULTADOS.md`). Para produção em português, avalie um modelo multilíngue com o mesmo gabarito.
+O embedding padrão do Chroma (`all-MiniLM-L6-v2`) foi medido à parte em `tools/bancada_minilm.py`: precisa baixar 79,3 MB na primeira vez e, por ser treinado em inglês, ficou abaixo do LSA neste corpus em português (ver `RESULTADOS.md`). Um modelo multilíngue foi medido à parte: ver a seção seguinte.
+
+## Experimento: embedding multilíngue
+
+O capítulo 4 ("Busca por pedaço de palavra, e o que é sentido de verdade") compara o LSA do livro com um modelo de sentido de verdade, o `intfloat/multilingual-e5-small` (licença MIT, vetores de 384 dimensões, ONNX fp32 de 448,5 MiB). O experimento fica em `experimentos/embedding_multilingue/` e **não altera nada** de `final/`, `capNN/`, `tests/` ou do gabarito: o pipeline do livro continua com o LSA.
+
+O que ele mede, no mesmo corpus (63 trechos) e com a mesma fusão RRF:
+- o gabarito de 30 perguntas, com BM25, LSA, e5 e os híbridos;
+- 8 perguntas de paráfrase (`parafrases.json`), escritas sem as palavras do documento certo;
+- notas das perguntas fora do escopo e tempos (carga, indexação, consulta).
+
+Também mede o `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (Apache-2.0), que trunca todos os trechos no teto de 128 tokens; a comparação com ele é desfavorável por construção.
+
+**Requisitos.** `onnxruntime` e `tokenizers` (já vêm com o `chromadb`) e `numpy`. Sem torch, sem sentence-transformers. Para baixar os modelos, `huggingface_hub` e internet uma vez.
+
+**Como rodar**, na raiz do repositório:
+
+```
+pip install huggingface_hub                              (só se ainda não tiver)
+python experimentos/embedding_multilingue/baixar_modelos.py   baixa os dois modelos, cerca de 470 MB cada, para experimentos/embedding_multilingue/modelos/
+python experimentos/embedding_multilingue/rodar.py            imprime e grava resultado.json
+```
+
+A pasta `modelos/` está no `.gitignore`. Para baixar só o e5, edite a lista `REPOS` em `baixar_modelos.py` e a lista `MODELOS` em `rodar.py`. A variante quantizada do e5 (cerca de 118 MB) não foi medida.
+
+**Resultado (23/nov/2026; detalhes e limites em `experimentos/embedding_multilingue/RESULTADO.md`):**
+
+| Modo | Paráfrases no top 5 (de 8) | Recall@5 (30) | MRR@10 (30) |
+|---|---|---|---|
+| BM25 | 1 | 0,933 | 0,905 |
+| Vetor LSA (livro) | 2 | 0,967 | 0,884 |
+| Híbrido BM25 + LSA (livro) | 1 | 0,967 | 0,908 |
+| Vetor e5-small | 7 | 0,967 | 0,835 |
+| Híbrido BM25 + e5-small | 3 | 0,967 | 0,886 |
+
+O e5 acha o que a busca por pedaço de palavra não acha (paráfrases; a P01 em 2º), mas não ganha no gabarito, que é quase todo lexical. A RRF simples esconde os acertos dele (7 para 3). As 8 paráfrases foram escritas por quem conhecia o corpus: a direção é clara, o tamanho do efeito não. Uma consulta leva de 4 a 6 ms, contra cerca de 0,1 ms do LSA (duas execuções, CPU). Os números de qualidade se repetem a cada execução; os tempos variam, e `resultado.json` guarda os da execução registrada.
 
 ## Sobre o FakeLLM
 

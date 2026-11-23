@@ -219,3 +219,14 @@ Números que o texto da introdução e dos caps. 1 a 8 usa e que não estavam na
 - F04: `nome` 2,607; `prefeit` 4,804 (`idf_max`); `port` e `anil` 2,406; total 12,223; quatro dos cinco trechos recuperados (`fornecedores-locais:p1:0`, `estatuto:p1:0`, `estatuto:p2:0`, `politica-entregas:p1:0`) cobrem 0,394; BM25 do 1º (`estatuto:p1:0`) 4,941.
 - BM25 devolve lista vazia só na F01; a F05 devolve 2 trechos, as outras 5. "Bom dia!": cobertura 0,12 e BM25 1,1; "Obrigado, era isso.": 0 e 0; as duas recebem "Não sei.".
 - Nota da P01 no BM25: 6,4688 com 63 trechos e 6,408 com 60.
+
+**Experimento à parte: embedding multilíngue (cap. 4 e 5; moldura nova do cap. 4, 23/nov)**
+
+Fonte principal: `experimentos/embedding_multilingue/RESULTADO.md` e `resultado.json`. Nada do pipeline do livro mudou. Reconferido em 23/nov rodando `rodar.py` de novo: todos os números de qualidade idênticos; o `resultado.json` foi restaurado para a execução registrada.
+- Paráfrases (8, `parafrases.json`) no top 5: BM25 1 (Q5); LSA 2 (Q3 5º, Q5 3º; Q2 em 8º); híbrido BM25 + LSA 1; e5 7 (Q6 em 6º; as 8 no top 10); híbrido BM25 + e5 3.
+- Par do texto: P20 ("Por quantos dias posso pegar a furadeira emprestada?") em 1º no BM25, no LSA e no e5. Q2 ("Por quantos dias a cooperativa me cede uma máquina de furar parede?", mesma página): BM25 fora do top 10, LSA 8º, e5 1º.
+- Gabarito com e5: recall@1 0,733, recall@5 0,967, MRR 0,835; P01 em 2º, P15 em 8º (1º no BM25 e no LSA). Híbrido BM25 + e5: 0,967 e 0,886, P01 fora do top 10.
+- As 8 perguntas que o gabarito marca como paráfrase (P07, P11, P12, P13, P14, P15, P16, P23): o BM25 põe as 8 no top 5, 6 em 1º (P13 e P16 em 2º).
+- P01 no BM25 com a lista inteira: a página certa vem em 27º, fora da profundidade 20 da fusão; por isso o híbrido com e5 não tem voto do BM25 para ela.
+- Tempos de duas execuções (a registrada e a reconferência), mesma máquina, CPU: consulta e5 6,0 e 4,3 ms; LSA 0,12 e 0,10 ms (razão de 42 a 50); carga do e5 1,2 e 1,0 s; indexação dos 63 trechos com e5 1,6 e 1,5 s, com LSA 43 e 42 ms. O livro escreve "de 4 a 6 ms", "cerca de 0,1 ms", "de 40 a 50 vezes", "cerca de 1 s", "cerca de 1,5 s", "cerca de 40 ms".
+- Arquivo do modelo: 448,5 MiB (o livro diz "cerca de 450 MB", como os 79,3 MB do MiniLM, em MiB). Variante quantizada de cerca de 118 MB: não medida.

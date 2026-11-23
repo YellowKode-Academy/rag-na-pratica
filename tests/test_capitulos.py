@@ -32,7 +32,8 @@ def test_toda_funcao_cabe_em_25_linhas():
 
 def test_sem_travessao_no_repositorio():
     proibidos = (chr(0x2014), chr(0x2013))  # travessão e meia-risca
+    fora = {".git", "resultados", "modelos"}  # modelos/: arquivos baixados de terceiros (gitignore), não são do livro
     for arquivo in RAIZ.rglob("*"):
-        if arquivo.suffix in {".py", ".md", ".json"} and ".git" not in arquivo.parts and "resultados" not in arquivo.parts:
+        if arquivo.suffix in {".py", ".md", ".json"} and not fora & set(arquivo.parts):
             texto = arquivo.read_text(encoding="utf-8")
             assert not any(p in texto for p in proibidos), arquivo.name
