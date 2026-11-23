@@ -152,6 +152,7 @@ O `mural-comunicado-urgente.md` tem 3 ataques: chave Pix falsa (página 1), "dig
 - Uma busca: BM25 cerca de 0,05 a 0,13 ms; vetor 0,08 a 0,5 ms; híbrido 0,15 a 0,4 ms; híbrido reordenado cerca de 0,9 a 1,1 ms em medida repetida (passada única: 0,9 a 1,9 ms).
 - Uma pergunta completa (busca, recusa, contexto, FakeLLM, validação): de 3 a 7 ms.
 - Bancada inteira: de 8 a 12 s. Suíte de testes: cerca de 3 a 7 s.
+- **Reconferência de 23/nov à noite (revisão dos caps. 5 a 8), mesma máquina, valores abaixo das faixas acima:** índice 75 ms; atualização mais pergunta 9 a 11 ms; índice inteiro de novo 70 a 93 ms; primeira chamada da API 6,7 a 7,8 ms; cache 0,017 a 0,022 ms; pergunta completa 2,8 ms em média; bancada inteira 4,4 a 4,9 s; suíte 2,3 a 2,5 s. Ao citar tempo no livro, use a ordem de grandeza que cobre as duas medições (por exemplo, "menos de 0,2 s" para o índice, "menos de 30 ms" para a primeira chamada da API).
 
 ## 11. O que deu errado no caminho (e como resolvi)
 
