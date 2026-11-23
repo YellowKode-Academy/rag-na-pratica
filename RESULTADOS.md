@@ -256,3 +256,6 @@ Fonte principal: `experimentos/embedding_multilingue/RESULTADO.md` e `resultado.
 **API (cap. 12)**
 - `/saude`: 60 trechos e versão 25 na partida; 61 e 26 depois de atualizar a tabela. Corpo do 422 para "?" (Pydantic 2.12.5) transcrito no cap. 12; 501 caracteres: 422; 500: 200. "???": 200, "Não sei.", motivo "cobertura 0.00 e BM25 0.0 baixos".
 - As 30 perguntas e as 5 de fora pela API: 22 certas, 28 de 28 citações, 5 de 5 recusadas, cerca de 3 ms por pergunta (máximo abaixo de 10); segunda rodada toda do cache, abaixo de 0,1 ms, 22 certas. Tokens estimados nas 28 respondidas: média 720, de 558 a 829; com preço 1,0 por milhão, a chave Pix custa 0,00066.
+
+**Conclusão**
+- O acervo inteiro no prompt: os 60 trechos do sistema somam 21.952 caracteres, 5.488 tokens pela estimativa de 4 caracteres por token (os 63 do corpus inteiro, 22.850 e 5.713). O prompt médio do RAG nas 28 respondidas tem 720: o acervo inteiro custaria perto de 8 vezes mais tokens de entrada por pergunta.

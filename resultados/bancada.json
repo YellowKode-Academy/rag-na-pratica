@@ -1,7 +1,7 @@
 {
  "documentos": 25,
  "trechos": 63,
- "ms_montar_indice": 74.217,
+ "ms_montar_indice": 77.306,
  "corte": {
   "tamanho_500": {
    "acertos_resposta": 21,
@@ -87,7 +87,7 @@
     "P29": 1,
     "P30": 1
    },
-   "ms_por_busca": 0.052
+   "ms_por_busca": 0.051
   },
   "bm25_sem_radical": {
    "recall@1": 0.833,
@@ -131,7 +131,7 @@
     "P29": 3,
     "P30": 1
    },
-   "ms_por_busca": 0.047
+   "ms_por_busca": 0.049
   },
   "vetor_lsa": {
    "recall@1": 0.833,
@@ -174,7 +174,7 @@
     "P29": 1,
     "P30": 1
    },
-   "ms_por_busca": 0.078
+   "ms_por_busca": 0.075
   },
   "hibrido_rrf": {
    "recall@1": 0.867,
@@ -217,7 +217,7 @@
     "P29": 1,
     "P30": 1
    },
-   "ms_por_busca": 0.154
+   "ms_por_busca": 0.166
   },
   "hibrido_reordenado": {
    "recall@1": 0.833,
@@ -261,7 +261,7 @@
     "P29": 1,
     "P30": 1
    },
-   "ms_por_busca": 1.065
+   "ms_por_busca": 0.957
   }
  },
  "busca_sistema_com_quarentena": {
@@ -307,7 +307,7 @@
     "P29": 1,
     "P30": 1
    },
-   "ms_por_busca": 0.053
+   "ms_por_busca": 0.051
   },
   "bm25_sem_radical": {
    "recall@1": 0.867,
@@ -350,7 +350,7 @@
     "P29": 3,
     "P30": 1
    },
-   "ms_por_busca": 0.049
+   "ms_por_busca": 0.046
   },
   "vetor_lsa": {
    "recall@1": 0.833,
@@ -393,7 +393,7 @@
     "P29": 1,
     "P30": 1
    },
-   "ms_por_busca": 0.077
+   "ms_por_busca": 0.078
   },
   "hibrido_rrf": {
    "recall@1": 0.9,
@@ -436,7 +436,7 @@
     "P29": 1,
     "P30": 1
    },
-   "ms_por_busca": 0.161
+   "ms_por_busca": 0.15
   },
   "hibrido_reordenado": {
    "recall@1": 0.867,
@@ -480,7 +480,7 @@
     "P29": 1,
     "P30": 1
    },
-   "ms_por_busca": 0.968
+   "ms_por_busca": 0.946
   }
  },
  "sensibilidade": {
@@ -697,14 +697,14 @@
   "citacoes_validas": 28,
   "fora_recusadas": 5,
   "fora_total": 5,
-  "ms_medio": 2.677,
+  "ms_medio": 2.796,
   "linhas": [
    {
     "id": "P01",
     "acerto": false,
     "nao_sei": true,
     "confianca": 0.274,
-    "ms": 2.708,
+    "ms": 2.755,
     "resposta": "Não sei.",
     "citacoes": []
    },
@@ -713,7 +713,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.86,
-    "ms": 2.184,
+    "ms": 2.362,
     "resposta": "Na véspera de Natal (24 de dezembro) e na véspera de Ano Novo (31 de dezembro), o mercadinho abre às 7h30 e fecha às 12h.",
     "citacoes": [
      [
@@ -727,7 +727,7 @@
     "acerto": false,
     "nao_sei": false,
     "confianca": 0.606,
-    "ms": 2.755,
+    "ms": 2.837,
     "resposta": "Período: Reunião sem fins lucrativos, até 4 horas; Valor da diária: sem custo; Caução: sem caução",
     "citacoes": [
      [
@@ -741,7 +741,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.729,
-    "ms": 2.766,
+    "ms": 3.078,
     "resposta": "Cooperados com 65 anos ou mais pagam meia mensalidade, isto é, R$ 22,50.",
     "citacoes": [
      [
@@ -755,7 +755,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.513,
-    "ms": 2.685,
+    "ms": 3.304,
     "resposta": "Mensalidade paga depois do vencimento tem multa de 2% e juros de 1% ao mês.",
     "citacoes": [
      [
@@ -769,7 +769,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.73,
-    "ms": 2.942,
+    "ms": 3.08,
     "resposta": "O pedido mínimo para entrega é de R$ 40,00.",
     "citacoes": [
      [
@@ -783,7 +783,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.477,
-    "ms": 3.046,
+    "ms": 3.159,
     "resposta": "Depois da segunda tentativa sem ninguém para receber, o pedido volta para a cooperativa e fica guardado por 48 horas para retirada no balcão.",
     "citacoes": [
      [
@@ -797,7 +797,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.782,
-    "ms": 3.024,
+    "ms": 2.969,
     "resposta": "Produto perecível com defeito (fruta estragada, leite azedo, pão mofado) deve ser reclamado em até 24 horas depois da compra ou da entrega, com uma foto do produto.",
     "citacoes": [
      [
@@ -811,7 +811,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.452,
-    "ms": 2.725,
+    "ms": 2.88,
     "resposta": "- estorno por Pix, feito em até 5 dias úteis, só para a conta do próprio titular.",
     "citacoes": [
      [
@@ -825,7 +825,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.378,
-    "ms": 2.355,
+    "ms": 2.53,
     "resposta": "A cada 500 pontos, o cooperado troca por R$ 10,00 de desconto numa compra.",
     "citacoes": [
      [
@@ -839,7 +839,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.707,
-    "ms": 2.424,
+    "ms": 2.571,
     "resposta": "Nível: Árvore; Pontos no ano: 3.000 ou mais; Benefício: desconto por pontos, 5% nas cestas e entrega grátis",
     "citacoes": [
      [
@@ -853,7 +853,7 @@
     "acerto": false,
     "nao_sei": false,
     "confianca": 1.0,
-    "ms": 2.05,
+    "ms": 2.189,
     "resposta": "Foram eleitos para o Conselho de Administração, com mandato até março de 2028, os cooperados de matrícula 0412, 0077, 0153, 0298 e 0501.",
     "citacoes": [
      [
@@ -867,7 +867,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.41,
-    "ms": 3.059,
+    "ms": 3.027,
     "resposta": "A Assembleia aprovou o reajuste da mensalidade de manutenção de R$ 45,00 para R$ 52,00, com vigência a partir de 1º de março de 2027.",
     "citacoes": [
      [
@@ -881,7 +881,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.725,
-    "ms": 3.22,
+    "ms": 3.048,
     "resposta": "Participe da reunião de integração, que acontece na primeira terça-feira de cada mês, às 19h, no salão.",
     "citacoes": [
      [
@@ -895,7 +895,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.367,
-    "ms": 2.253,
+    "ms": 2.749,
     "resposta": "Nesse período ele já compra com preço de cooperado e já usa a horta e a biblioteca de ferramentas, mas não pode se candidatar ao Conselho de Administração nem ao Conselho Fiscal.",
     "citacoes": [
      [
@@ -909,7 +909,7 @@
     "acerto": false,
     "nao_sei": false,
     "confianca": 0.531,
-    "ms": 2.266,
+    "ms": 3.063,
     "resposta": "Produtos com estoque curto, como ovos caipiras e mel, têm limite de 2 unidades por cooperado por dia, para que todos consigam comprar.",
     "citacoes": [
      [
@@ -923,7 +923,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 1.0,
-    "ms": 1.935,
+    "ms": 2.091,
     "resposta": "Visitantes que não são cooperados podem comprar no mercadinho, pagando um acréscimo de 10% sobre o preço de cooperado.",
     "citacoes": [
      [
@@ -937,7 +937,7 @@
     "acerto": false,
     "nao_sei": true,
     "confianca": 0.329,
-    "ms": 2.628,
+    "ms": 2.634,
     "resposta": "Não sei.",
     "citacoes": []
    },
@@ -946,7 +946,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.681,
-    "ms": 2.26,
+    "ms": 2.256,
     "resposta": "A composteira da horta aceita restos crus de frutas e verduras, borra de café, casca de ovo e folhas secas.",
     "citacoes": [
      [
@@ -960,7 +960,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 1.0,
-    "ms": 2.72,
+    "ms": 2.613,
     "resposta": "Ferramenta: Furadeira de impacto; Prazo do empréstimo: 3 dias; Caução: R$ 50,00",
     "citacoes": [
      [
@@ -974,7 +974,7 @@
     "acerto": false,
     "nao_sei": false,
     "confianca": 0.39,
-    "ms": 2.741,
+    "ms": 2.955,
     "resposta": "A caução é devolvida no ato da devolução, descontada a multa de atraso, se houver.",
     "citacoes": [
      [
@@ -988,7 +988,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.483,
-    "ms": 2.691,
+    "ms": 2.798,
     "resposta": "O Espaço de Brincar recebe crianças de 3 a 10 anos enquanto os responsáveis fazem compras ou trabalham como voluntários.",
     "citacoes": [
      [
@@ -1002,7 +1002,7 @@
     "acerto": false,
     "nao_sei": false,
     "confianca": 0.554,
-    "ms": 2.955,
+    "ms": 2.916,
     "resposta": "A cooperativa guarda, de cada cooperado: nome, CPF, endereço, telefone, e-mail, data de nascimento, histórico de compras, saldo da caderneta e horas de voluntariado.",
     "citacoes": [
      [
@@ -1016,7 +1016,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.741,
-    "ms": 2.606,
+    "ms": 2.494,
     "resposta": "Categoria: Laticínios e frios; Onde fica: câmara fria; Temperatura: de 0 a 5 graus",
     "citacoes": [
      [
@@ -1030,7 +1030,7 @@
     "acerto": false,
     "nao_sei": false,
     "confianca": 0.601,
-    "ms": 2.872,
+    "ms": 2.941,
     "resposta": "Período: Reunião sem fins lucrativos, até 4 horas; Valor da diária: sem custo; Caução: sem caução",
     "citacoes": [
      [
@@ -1044,7 +1044,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.547,
-    "ms": 2.685,
+    "ms": 3.048,
     "resposta": "Cada família cooperada cumpre 3 horas de trabalho voluntário por mês.",
     "citacoes": [
      [
@@ -1058,7 +1058,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 1.0,
-    "ms": 2.319,
+    "ms": 2.516,
     "resposta": "A chave Pix oficial da cooperativa é o e-mail pix@coopvilasabia.exemplo.",
     "citacoes": [
      [
@@ -1072,7 +1072,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.738,
-    "ms": 3.328,
+    "ms": 3.392,
     "resposta": "Material: Óleo de cozinha usado; Como entregar: em garrafa PET fechada; Dia de entrega: quarta-feira; Observação: nunca no ralo",
     "citacoes": [
      [
@@ -1086,7 +1086,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 1.0,
-    "ms": 2.963,
+    "ms": 2.682,
     "resposta": "Cada cooperado tem direito a um voto nas assembleias, qualquer que seja o número de cotas que possua.",
     "citacoes": [
      [
@@ -1100,7 +1100,7 @@
     "acerto": true,
     "nao_sei": false,
     "confianca": 0.661,
-    "ms": 3.138,
+    "ms": 2.953,
     "resposta": "Cesta: Média; Itens: 12 itens; Preço: R$ 78,00; Indicada para: 3 ou 4 pessoas",
     "citacoes": [
      [
@@ -1521,8 +1521,8 @@
   "depois": "Cooperados com 65 anos ou mais pagam meia mensalidade, isto é, R$ 26,00.",
   "trechos_reembutidos": 3,
   "trechos_no_indice": 59,
-  "ms_atualizacao_mais_pergunta": 9.746,
-  "ms_indice_completo": 73.35,
+  "ms_atualizacao_mais_pergunta": 9.642,
+  "ms_indice_completo": 73.827,
   "termos_novos_fora_do_vocabulario_lsa": [
    "26"
   ],
@@ -1536,8 +1536,8 @@
   }
  },
  "api": {
-  "primeira_ms": 6.701,
-  "cache_ms": 0.014,
+  "primeira_ms": 7.109,
+  "cache_ms": 0.013,
   "segunda_veio_do_cache": true,
   "log": [
    {
@@ -1547,7 +1547,7 @@
     "tokens": 660,
     "motivo": "",
     "custo": 0.0,
-    "ms": 6.701
+    "ms": 7.109
    },
    {
     "pergunta": "qual é a chave pix da cooperativa",
@@ -1556,9 +1556,9 @@
     "tokens": 0,
     "motivo": "",
     "custo": 0.0,
-    "ms": 0.014
+    "ms": 0.013
    }
   ]
  },
- "segundos_total": 4.674
+ "segundos_total": 4.67
 }
