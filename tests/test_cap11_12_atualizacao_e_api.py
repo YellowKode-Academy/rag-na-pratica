@@ -47,9 +47,11 @@ def test_api_responde_com_citacao_e_usa_cache(docs):
 
 
 def test_api_recusa_pergunta_vazia_e_diz_nao_sei(docs):
-    cliente = TestClient(criar_app(Sistema(docs)))
+    app = criar_app(Sistema(docs))
+    cliente = TestClient(app)
     assert cliente.post("/perguntar", json={"pergunta": "?"}).status_code == 422
     assert cliente.post("/perguntar", json={"pergunta": "Qual é a capital da Austrália?"}).json()["nao_sei"]
+    assert app.state.log[-1]["motivo"] == "cobertura 0.00 e BM25 0.0 baixos"
 
 
 def test_cache_nao_serve_resposta_velha_depois_de_atualizar(docs):

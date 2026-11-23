@@ -30,7 +30,7 @@ def criar_app(sistema, preco_por_milhao: float = 0.0) -> FastAPI:
             app.state.cache[chave] = sistema.perguntar(corpo.pergunta)
         r, tokens = app.state.cache[chave], 0 if do_cache else app.state.cache[chave].tokens
         registro = {"pergunta": corpo.pergunta, "cache": do_cache, "nao_sei": r.nao_sei, "tokens": tokens,
-                    "custo": tokens * preco_por_milhao / 1e6,
+                    "motivo": r.motivo, "custo": tokens * preco_por_milhao / 1e6,
                     "ms": round((time.perf_counter() - inicio) * 1000, 3)}
         app.state.log.append(registro)
         return {"resposta": r.texto, "nao_sei": r.nao_sei, "motivo": r.motivo,
