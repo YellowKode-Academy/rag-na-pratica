@@ -1,5 +1,10 @@
 """Caps. 1 e 2: o corpus carrega com páginas, e o corte por estrutura nunca parte tabela."""
+import pytest
+from conftest import CORPUS
+
+from rag import corpus
 from rag.chunking import blocos, cortar, cortar_por_tamanho, tabelas
+from rag.corpus import carregar_corpus
 
 
 def test_corpus_tem_25_documentos_com_paginas(docs):
@@ -41,3 +46,18 @@ def test_lista_numerada_fica_inteira(docs):
     manual = next(d for d in docs if d.id == "manual-novo-cooperado")
     trechos = cortar(manual)
     assert any("1. Preencha" in t.texto and "5. Retire" in t.texto for t in trechos)
+
+
+def test_arquivo_sem_cabecalho_diz_o_nome(tmp_path):
+    """Um .md quebrado na pasta derruba o carregamento com o nome do arquivo, e não com um None."""
+    (tmp_path / "rascunho.md").write_text("texto sem cabeçalho\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="rascunho.md"):
+        carregar_corpus(tmp_path)
+
+
+def test_arquivo_lido_no_meio_da_gravacao_e_lido_de_novo(monkeypatch):
+    """Se a primeira leitura vem vazia (arquivo sendo gravado), a segunda vale."""
+    leituras = iter(["", (CORPUS / "estatuto.md").read_text(encoding="utf-8")])
+    monkeypatch.setattr(corpus.time, "sleep", lambda s: None)
+    monkeypatch.setattr(corpus.Path, "read_text", lambda self, encoding=None: next(leituras))
+    assert corpus.ler_documento(CORPUS / "estatuto.md").id == "estatuto"

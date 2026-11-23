@@ -1,5 +1,6 @@
 """Cap. 1: carrega o corpus. Um arquivo .md por documento, páginas marcadas com <!-- pagina N -->."""
 import re
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -16,8 +17,18 @@ class Documento:
     versao: int = 1
 
 
+def ler_texto(caminho: Path) -> str:
+    """Lê o arquivo inteiro. Sem cabeçalho ou título (gravação pela metade?), tenta mais uma vez."""
+    for espera in (0.0, 0.2):
+        time.sleep(espera)
+        bruto = Path(caminho).read_text(encoding="utf-8")
+        if CABECALHO.search(bruto) and re.search(r"^# .+$", bruto, re.M):
+            return bruto
+    raise ValueError(f"{Path(caminho).name}: falta a linha '<!-- origem: ... -->' ou o título '# '")
+
+
 def ler_documento(caminho: Path) -> Documento:
-    bruto = Path(caminho).read_text(encoding="utf-8")
+    bruto = ler_texto(caminho)
     meta = CABECALHO.search(bruto)
     titulo = re.search(r"^# (.+)$", bruto, re.M).group(1).strip()
     partes = MARCA_PAGINA.split(bruto)  # [antes, "1", texto1, "2", texto2, ...]
