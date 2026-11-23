@@ -1,0 +1,29 @@
+{
+ "modelo": "all-MiniLM-L6-v2 (DefaultEmbeddingFunction do Chroma)",
+ "ms_embutir_corpus": 32185.9,
+ "vetor_minilm": {
+  "recall@5": 0.767,
+  "mrr@10": 0.653,
+  "fora_do_top5": [
+   "P01",
+   "P03",
+   "P05",
+   "P13",
+   "P15",
+   "P16",
+   "P28"
+  ]
+ },
+ "hibrido_bm25_minilm": {
+  "recall@5": 0.8,
+  "mrr@10": 0.794,
+  "fora_do_top5": [
+   "P01",
+   "P03",
+   "P05",
+   "P13",
+   "P15",
+   "P28"
+  ]
+ }
+}

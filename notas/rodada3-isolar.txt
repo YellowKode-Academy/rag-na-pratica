@@ -1,0 +1,4 @@
+radical v1 sem titulo busca 0.967 0.925 acerto 22 erros ['P01', 'P03', 'P07', 'P16', 'P18', 'P21', 'P23', 'P25']
+radical v1 com titulo busca 0.967 0.925 acerto 22 erros ['P01', 'P03', 'P12', 'P16', 'P18', 'P21', 'P23', 'P25']
+radical v2 sem titulo busca 0.967 0.883 acerto 23 erros ['P01', 'P03', 'P05', 'P07', 'P13', 'P16', 'P21']
+radical v2 com titulo busca 0.967 0.883 acerto 22 erros ['P01', 'P03', 'P05', 'P12', 'P13', 'P16', 'P21', 'P23']

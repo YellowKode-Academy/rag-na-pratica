@@ -1,0 +1,94 @@
+# RAG na Prática com Python: repositório do livro
+
+Código testado do livro **RAG na Prática com Python**, de Kelvin Baumhardt Biffi (série IA na Prática, YellowKode Academy). Um sistema de perguntas e respostas sobre documentos que cita a página de onde tirou a resposta, diz "não sei" quando não achou e tem um placar de testes que mostra se uma mudança melhorou ou piorou.
+
+**Tudo roda offline e sem conta paga.** O modelo de linguagem é o `FakeLLM`, simulado e determinístico. Os embeddings são locais (LSA com numpy). A troca por um modelo real é um ponto só (`Sistema(llm=...)`), e o que dependeria dele está marcado como `[BANCADA]` no livro.
+
+## A cooperativa é inventada
+
+O corpus descreve a **Cooperativa Mutirão Vila Sabiá**, de Porto Anil. Cooperativa, cidade, bairros, endereços, e-mails (domínio `.exemplo`, que não existe) e números são inventados. Nenhuma empresa, pessoa ou marca real aparece. Pessoas são citadas só por número de matrícula.
+
+## Requisitos
+
+- Python 3.12 (testado com 3.12.10 no Windows 11).
+- Bibliotecas, nas versões em que o repositório foi testado em 23/nov/2026:
+
+| Pacote | Versão | Para quê |
+|---|---|---|
+| numpy | 2.4.6 | embeddings LSA e similaridade |
+| chromadb | 1.1.1 | banco vetorial do cap. 4 (opcional no resto) |
+| fastapi | 0.136.1 | API do cap. 12 |
+| httpx | 0.28.1 | `TestClient` da FastAPI nos testes |
+| pydantic | 2.12.5 | validação da entrada da API |
+| pytest | 9.0.3 | testes |
+| uvicorn | 0.47.0 | só para subir a API de verdade (opcional) |
+
+Nesta máquina tudo já estava instalado; nada foi instalado para o livro. Em outra máquina:
+
+```
+python -m venv .venv
+.venv\Scripts\activate          (Linux e macOS: source .venv/bin/activate)
+pip install numpy chromadb fastapi httpx pydantic pytest uvicorn
+```
+
+## Como rodar
+
+Na raiz do repositório:
+
+```
+python -m pytest -q tests        39 testes
+python tools/validar.py          testes + demos dos 12 capítulos + bancada; escreve VALIDACAO.md
+python tools/bancada.py          só a bancada; grava resultados/bancada.json
+python cap05/demo.py             o resultado medido de um capítulo (troque o número)
+cd final && uvicorn servidor:app sobe a API (POST /perguntar, GET /saude)
+```
+
+No Windows, se o terminal mostrar acento quebrado, rode antes `set PYTHONIOENCODING=utf-8`.
+
+## Estrutura
+
+```
+corpus/                 25 documentos (.md); páginas marcadas com <!-- pagina N -->
+corpus/versoes/         a versão 2027 da tabela de taxas (cap. 11) e o aviso de remoção
+gabarito/perguntas.json 30 perguntas com documento e página esperados, mais 5 fora do escopo
+cap01/ ... cap12/       só os arquivos novos de cada capítulo, mais um demo.py
+final/rag/              o pacote completo (fonte da verdade)
+final/servidor.py       a API pronta para o uvicorn
+tests/                  o que o livro afirma, provado
+tools/validar.py        roda tudo e escreve VALIDACAO.md
+tools/bancada.py        as medições que viram números no livro
+tools/bancada_minilm.py [BANCADA] opcional: o embedding padrão do Chroma (baixa 79,3 MB uma vez)
+tools/sincronizar_caps.py copia de final/ para capNN/ (o teste confere se estão iguais)
+resultados/             saída da bancada em JSON
+notas/                  rodadas de medição guardadas durante a construção
+RESULTADOS.md           os números medidos e o que deu errado no caminho
+```
+
+Os arquivos dentro de `capNN/` são cópias dos módulos de `final/rag/` que nascem naquele capítulo, para leitura. Eles usam importação relativa; rode pelo `demo.py` do capítulo ou pelo `final/`.
+
+## Módulos e capítulos
+
+| Cap. | Arquivo | O que faz |
+|---|---|---|
+| 1 | `corpus.py` | lê os documentos com página, origem e versão |
+| 2 | `chunking.py` | corte por tamanho, por frase, por seção e por estrutura (tabela inteira) |
+| 3 | `texto.py`, `bm25.py` | normalização, radical simplificado, BM25 |
+| 4 | `embeddings.py`, `vetores.py` | LSA local, busca por cosseno com numpy e com Chroma |
+| 5 | `hibrido.py` | fusão por posição (RRF) e reordenação por cobertura |
+| 6 | `contexto.py` | duplicata, orçamento de tokens, prompt numerado |
+| 7 | `llm.py`, `citacao.py` | FakeLLM e conferência de citação |
+| 8 | `recusa.py` | "não sei" com dois sinais da busca |
+| 9 | `avaliacao.py` | recall@k e MRR no gabarito |
+| 10 | `defesas.py` | quarentena de trecho suspeito e validação da saída |
+| 11 | `indice.py` | índice incremental por assinatura do documento |
+| 12 | `sistema.py`, `api.py` | o sistema montado e a API com cache e log |
+
+## Sobre os embeddings
+
+`embeddings.py` não é um modelo neural. É LSA (análise semântica latente): TF-IDF de palavras e de pedaços de 4 letras, reduzido a 64 dimensões por SVD com `numpy.linalg.svd`. Ele aprende quais termos andam juntos neste corpus e por isso não sabe sinônimo que o corpus não mostra. Foi escolhido porque roda em qualquer máquina, sem download, e dá o mesmo resultado sempre.
+
+O embedding padrão do Chroma (`all-MiniLM-L6-v2`) foi medido à parte em `tools/bancada_minilm.py`: precisa baixar 79,3 MB na primeira vez e, por ser treinado em inglês, ficou abaixo do LSA neste corpus em português (ver `RESULTADOS.md`). Para produção em português, avalie um modelo multilíngue com o mesmo gabarito.
+
+## Sobre o FakeLLM
+
+Ele recebe o prompt como texto, como um LLM de verdade, e devolve JSON. Por dentro é extrativo: escolhe a linha dos documentos que mais cobre a pergunta e a cita. Não entende sinônimo, e o placar de respostas reflete isso (22 de 30). Com `credulo=True`, imita o pior caso do capítulo 10: obedece a qualquer ordem escrita nos documentos.

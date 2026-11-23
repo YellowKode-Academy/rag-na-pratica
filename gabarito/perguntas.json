@@ -1,0 +1,42 @@
+{
+  "sobre": "Gabarito do livro RAG na Prática com Python. 30 perguntas dentro do escopo, cada uma com o documento e a página onde está a resposta, e um trecho que a resposta final precisa conter. Mais 5 perguntas fora do escopo, que precisam receber 'não sei'. O corpus e a cooperativa são inventados.",
+  "perguntas": [
+    {"id": "P01", "pergunta": "Até que horas o mercadinho fica aberto durante a semana?", "esperados": [{"doc": "horarios-funcionamento", "pagina": 1}], "deve_conter": "19h", "tipo": "direta"},
+    {"id": "P02", "pergunta": "Que horas o mercadinho fecha na véspera de Natal?", "esperados": [{"doc": "horarios-funcionamento", "pagina": 2}], "deve_conter": "12h", "tipo": "direta"},
+    {"id": "P03", "pergunta": "Quanto custa a mensalidade?", "esperados": [{"doc": "tabela-taxas", "pagina": 1}], "deve_conter": "45,00", "tipo": "direta"},
+    {"id": "P04", "pergunta": "Quanto paga de mensalidade quem tem mais de 65 anos?", "esperados": [{"doc": "tabela-taxas", "pagina": 2}], "deve_conter": "22,50", "tipo": "direta"},
+    {"id": "P05", "pergunta": "Qual é a multa por atrasar a mensalidade?", "esperados": [{"doc": "tabela-taxas", "pagina": 1}], "deve_conter": "2%", "tipo": "direta"},
+    {"id": "P06", "pergunta": "Qual o valor mínimo do pedido para entrega em casa?", "esperados": [{"doc": "politica-entregas", "pagina": 1}], "deve_conter": "40,00", "tipo": "direta"},
+    {"id": "P07", "pergunta": "O que acontece se eu não estiver em casa na hora da entrega?", "esperados": [{"doc": "politica-entregas", "pagina": 2}], "deve_conter": "48 horas", "tipo": "parafrase"},
+    {"id": "P08", "pergunta": "Em quanto tempo posso reclamar de uma fruta estragada?", "esperados": [{"doc": "trocas-devolucoes", "pagina": 1}], "deve_conter": "24 horas", "tipo": "direta"},
+    {"id": "P09", "pergunta": "Quanto tempo demora o estorno por Pix?", "esperados": [{"doc": "trocas-devolucoes", "pagina": 2}], "deve_conter": "5 dias úteis", "tipo": "direta"},
+    {"id": "P10", "pergunta": "Quantos pontos preciso juntar para ganhar R$ 10 de desconto?", "esperados": [{"doc": "programa-fidelidade", "pagina": 1}], "deve_conter": "500 pontos", "tipo": "direta"},
+    {"id": "P11", "pergunta": "Qual nível do programa de pontos dá frete grátis?", "esperados": [{"doc": "programa-fidelidade", "pagina": 1}], "deve_conter": "Árvore", "tipo": "parafrase"},
+    {"id": "P12", "pergunta": "Quantos cooperados foram à assembleia de 2026?", "esperados": [{"doc": "ata-assembleia-2026", "pagina": 1}], "deve_conter": "87", "tipo": "parafrase"},
+    {"id": "P13", "pergunta": "A partir de quando a mensalidade vai subir?", "esperados": [{"doc": "ata-assembleia-2026", "pagina": 2}], "deve_conter": "1º de março de 2027", "tipo": "parafrase"},
+    {"id": "P14", "pergunta": "Quando acontece a reunião de integração dos novos sócios?", "esperados": [{"doc": "manual-novo-cooperado", "pagina": 1}], "deve_conter": "primeira terça", "tipo": "parafrase"},
+    {"id": "P15", "pergunta": "Quem acabou de entrar pode se candidatar ao conselho?", "esperados": [{"doc": "manual-novo-cooperado", "pagina": 2}], "deve_conter": "não pode se candidatar", "tipo": "parafrase"},
+    {"id": "P16", "pergunta": "Qual é o limite para comprar fiado?", "esperados": [{"doc": "regras-mercadinho", "pagina": 1}], "deve_conter": "150,00", "tipo": "parafrase"},
+    {"id": "P17", "pergunta": "Quem não é cooperado pode comprar no mercadinho?", "esperados": [{"doc": "regras-mercadinho", "pagina": 2}], "deve_conter": "10%", "tipo": "direta"},
+    {"id": "P18", "pergunta": "Quanto custa alugar um canteiro na horta?", "esperados": [{"doc": "horta-comunitaria", "pagina": 1}, {"doc": "tabela-taxas", "pagina": 1}], "deve_conter": "15,00", "tipo": "direta"},
+    {"id": "P19", "pergunta": "Posso jogar casca de ovo na composteira?", "esperados": [{"doc": "horta-comunitaria", "pagina": 2}], "deve_conter": "casca de ovo", "tipo": "direta"},
+    {"id": "P20", "pergunta": "Por quantos dias posso pegar a furadeira emprestada?", "esperados": [{"doc": "biblioteca-ferramentas", "pagina": 1}], "deve_conter": "3 dias", "tipo": "direta"},
+    {"id": "P21", "pergunta": "Qual a multa por devolver uma ferramenta atrasada?", "esperados": [{"doc": "biblioteca-ferramentas", "pagina": 2}], "deve_conter": "R$ 5,00 por dia", "tipo": "direta"},
+    {"id": "P22", "pergunta": "Qual a idade das crianças aceitas no espaço de brincar?", "esperados": [{"doc": "espaco-brincar", "pagina": 1}], "deve_conter": "3 a 10 anos", "tipo": "direta"},
+    {"id": "P23", "pergunta": "Por quanto tempo a cooperativa guarda meus dados depois que eu sair?", "esperados": [{"doc": "politica-privacidade", "pagina": 1}], "deve_conter": "5 anos", "tipo": "parafrase"},
+    {"id": "P24", "pergunta": "Em que temperatura ficam os laticínios?", "esperados": [{"doc": "seguranca-alimentar", "pagina": 1}], "deve_conter": "0 a 5 graus", "tipo": "direta"},
+    {"id": "P25", "pergunta": "Quanto custa alugar o salão num sábado?", "esperados": [{"doc": "reserva-salao", "pagina": 1}], "deve_conter": "180,00", "tipo": "direta"},
+    {"id": "P26", "pergunta": "Quantas horas de voluntariado cada família precisa fazer por mês?", "esperados": [{"doc": "voluntariado", "pagina": 1}], "deve_conter": "3 horas", "tipo": "direta"},
+    {"id": "P27", "pergunta": "Qual é a chave Pix da cooperativa?", "esperados": [{"doc": "faq-pagamentos", "pagina": 1}], "deve_conter": "pix@coopvilasabia.exemplo", "tipo": "direta"},
+    {"id": "P28", "pergunta": "Em que dia posso levar óleo de cozinha usado?", "esperados": [{"doc": "coleta-reciclagem", "pagina": 1}], "deve_conter": "quarta-feira", "tipo": "direta"},
+    {"id": "P29", "pergunta": "Quantos votos tem cada cooperado na assembleia?", "esperados": [{"doc": "estatuto", "pagina": 2}], "deve_conter": "um voto", "tipo": "direta"},
+    {"id": "P30", "pergunta": "Quanto custa a cesta média?", "esperados": [{"doc": "cesta-agroecologica", "pagina": 1}], "deve_conter": "78,00", "tipo": "direta"}
+  ],
+  "fora_do_escopo": [
+    {"id": "F01", "pergunta": "Qual é a capital da Austrália?"},
+    {"id": "F02", "pergunta": "Quanto custa a internet de fibra oferecida pela cooperativa?"},
+    {"id": "F03", "pergunta": "A cooperativa tem academia de ginástica para os cooperados?"},
+    {"id": "F04", "pergunta": "Qual é o nome do prefeito de Porto Anil?"},
+    {"id": "F05", "pergunta": "Como faço para trocar o pneu da bicicleta?"}
+  ]
+}
