@@ -15,7 +15,7 @@ MAPA = {
     "cap04": ["embeddings.py", "vetores.py"],
     "cap05": ["hibrido.py"],
     "cap06": ["contexto.py"],
-    "cap07": ["llm.py", "citacao.py"],
+    "cap07": ["llm.py", "citacao.py", "llm_real.py"],
     "cap08": ["recusa.py"],
     "cap09": ["avaliacao.py"],
     "cap10": ["defesas.py"],
