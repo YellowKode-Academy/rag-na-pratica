@@ -1,0 +1,432 @@
+{
+ "trechos": 63,
+ "metodos": {
+  "BM25": {
+   "recall@1": 0.867,
+   "recall@5": 0.933,
+   "mrr@10": 0.905,
+   "fora_do_top5": [
+    "P01",
+    "P03"
+   ],
+   "posicoes": {
+    "P01": null,
+    "P02": 1,
+    "P03": 7,
+    "P04": 1,
+    "P05": 1,
+    "P06": 1,
+    "P07": 1,
+    "P08": 1,
+    "P09": 1,
+    "P10": 1,
+    "P11": 1,
+    "P12": 1,
+    "P13": 2,
+    "P14": 1,
+    "P15": 1,
+    "P16": 2,
+    "P17": 1,
+    "P18": 1,
+    "P19": 1,
+    "P20": 1,
+    "P21": 1,
+    "P22": 1,
+    "P23": 1,
+    "P24": 1,
+    "P25": 1,
+    "P26": 1,
+    "P27": 1,
+    "P28": 1,
+    "P29": 1,
+    "P30": 1
+   }
+  },
+  "LSA": {
+   "recall@1": 0.833,
+   "recall@5": 0.967,
+   "mrr@10": 0.884,
+   "fora_do_top5": [
+    "P01"
+   ],
+   "posicoes": {
+    "P01": null,
+    "P02": 1,
+    "P03": 3,
+    "P04": 1,
+    "P05": 1,
+    "P06": 1,
+    "P07": 1,
+    "P08": 1,
+    "P09": 1,
+    "P10": 1,
+    "P11": 1,
+    "P12": 1,
+    "P13": 5,
+    "P14": 1,
+    "P15": 1,
+    "P16": 2,
+    "P17": 1,
+    "P18": 1,
+    "P19": 1,
+    "P20": 1,
+    "P21": 1,
+    "P22": 1,
+    "P23": 1,
+    "P24": 1,
+    "P25": 1,
+    "P26": 1,
+    "P27": 1,
+    "P28": 2,
+    "P29": 1,
+    "P30": 1
+   }
+  },
+  "Híbrido BM25+LSA": {
+   "recall@1": 0.867,
+   "recall@5": 0.967,
+   "mrr@10": 0.908,
+   "fora_do_top5": [
+    "P01"
+   ],
+   "posicoes": {
+    "P01": null,
+    "P02": 1,
+    "P03": 4,
+    "P04": 1,
+    "P05": 1,
+    "P06": 1,
+    "P07": 1,
+    "P08": 1,
+    "P09": 1,
+    "P10": 1,
+    "P11": 1,
+    "P12": 1,
+    "P13": 2,
+    "P14": 1,
+    "P15": 1,
+    "P16": 2,
+    "P17": 1,
+    "P18": 1,
+    "P19": 1,
+    "P20": 1,
+    "P21": 1,
+    "P22": 1,
+    "P23": 1,
+    "P24": 1,
+    "P25": 1,
+    "P26": 1,
+    "P27": 1,
+    "P28": 1,
+    "P29": 1,
+    "P30": 1
+   }
+  },
+  "e5-small": {
+   "recall@1": 0.733,
+   "recall@5": 0.967,
+   "mrr@10": 0.835,
+   "fora_do_top5": [
+    "P15"
+   ],
+   "posicoes": {
+    "P01": 2,
+    "P02": 1,
+    "P03": 3,
+    "P04": 1,
+    "P05": 4,
+    "P06": 1,
+    "P07": 1,
+    "P08": 1,
+    "P09": 1,
+    "P10": 1,
+    "P11": 1,
+    "P12": 1,
+    "P13": 3,
+    "P14": 1,
+    "P15": 8,
+    "P16": 2,
+    "P17": 1,
+    "P18": 1,
+    "P19": 1,
+    "P20": 1,
+    "P21": 1,
+    "P22": 1,
+    "P23": 1,
+    "P24": 1,
+    "P25": 1,
+    "P26": 1,
+    "P27": 2,
+    "P28": 2,
+    "P29": 1,
+    "P30": 1
+   }
+  },
+  "Híbrido BM25+e5-small": {
+   "recall@1": 0.833,
+   "recall@5": 0.967,
+   "mrr@10": 0.886,
+   "fora_do_top5": [
+    "P01"
+   ],
+   "posicoes": {
+    "P01": null,
+    "P02": 1,
+    "P03": 4,
+    "P04": 1,
+    "P05": 1,
+    "P06": 1,
+    "P07": 1,
+    "P08": 1,
+    "P09": 1,
+    "P10": 1,
+    "P11": 1,
+    "P12": 1,
+    "P13": 2,
+    "P14": 1,
+    "P15": 3,
+    "P16": 2,
+    "P17": 1,
+    "P18": 1,
+    "P19": 1,
+    "P20": 1,
+    "P21": 1,
+    "P22": 1,
+    "P23": 1,
+    "P24": 1,
+    "P25": 1,
+    "P26": 1,
+    "P27": 1,
+    "P28": 1,
+    "P29": 1,
+    "P30": 1
+   }
+  },
+  "paraphrase-MiniLM": {
+   "recall@1": 0.567,
+   "recall@5": 0.867,
+   "mrr@10": 0.687,
+   "fora_do_top5": [
+    "P03",
+    "P05",
+    "P15",
+    "P28"
+   ],
+   "posicoes": {
+    "P01": 3,
+    "P02": 1,
+    "P03": 6,
+    "P04": 1,
+    "P05": null,
+    "P06": 2,
+    "P07": 1,
+    "P08": 1,
+    "P09": 2,
+    "P10": 1,
+    "P11": 1,
+    "P12": 1,
+    "P13": 4,
+    "P14": 1,
+    "P15": 10,
+    "P16": 4,
+    "P17": 1,
+    "P18": 1,
+    "P19": 3,
+    "P20": 3,
+    "P21": 1,
+    "P22": 1,
+    "P23": 1,
+    "P24": 1,
+    "P25": 1,
+    "P26": 1,
+    "P27": 2,
+    "P28": null,
+    "P29": 3,
+    "P30": 1
+   }
+  },
+  "Híbrido BM25+paraphrase-MiniLM": {
+   "recall@1": 0.733,
+   "recall@5": 0.9,
+   "mrr@10": 0.803,
+   "fora_do_top5": [
+    "P01",
+    "P05",
+    "P15"
+   ],
+   "posicoes": {
+    "P01": null,
+    "P02": 1,
+    "P03": 4,
+    "P04": 1,
+    "P05": 6,
+    "P06": 1,
+    "P07": 1,
+    "P08": 1,
+    "P09": 1,
+    "P10": 1,
+    "P11": 1,
+    "P12": 1,
+    "P13": 4,
+    "P14": 1,
+    "P15": 6,
+    "P16": 2,
+    "P17": 1,
+    "P18": 1,
+    "P19": 2,
+    "P20": 1,
+    "P21": 1,
+    "P22": 1,
+    "P23": 1,
+    "P24": 1,
+    "P25": 1,
+    "P26": 1,
+    "P27": 1,
+    "P28": 4,
+    "P29": 1,
+    "P30": 1
+   }
+  }
+ },
+ "tempos": {
+  "BM25": {
+   "indexacao_ms": 4.7,
+   "consulta_ms": 0.086
+  },
+  "LSA": {
+   "indexacao_ms": 43.0,
+   "consulta_ms": 0.124
+  },
+  "e5-small": {
+   "carga_modelo_ms": 1227,
+   "indexacao_ms": 1614,
+   "onnx_mb": 448.5,
+   "max_tokens": 512,
+   "trechos_no_teto_de_tokens": 0,
+   "consulta_ms": 6.014
+  },
+  "paraphrase-MiniLM": {
+   "carga_modelo_ms": 1312,
+   "indexacao_ms": 1241,
+   "onnx_mb": 448.5,
+   "max_tokens": 128,
+   "trechos_no_teto_de_tokens": 63,
+   "consulta_ms": 4.872
+  },
+  "Híbrido BM25+LSA": {
+   "consulta_ms": 0.241
+  },
+  "Híbrido BM25+e5-small": {
+   "consulta_ms": 5.133
+  },
+  "Híbrido BM25+paraphrase-MiniLM": {
+   "consulta_ms": 5.169
+  }
+ },
+ "fora_do_escopo": {
+  "BM25": {
+   "dentro_min": 3.628,
+   "dentro_media": 8.796,
+   "fora_media": 3.336,
+   "fora_max": 5.02,
+   "folga_min_dentro_menos_max_fora": -1.392,
+   "auc": 0.983
+  },
+  "LSA": {
+   "dentro_min": 0.444,
+   "dentro_media": 0.745,
+   "fora_media": 0.586,
+   "fora_max": 0.809,
+   "folga_min_dentro_menos_max_fora": -0.365,
+   "auc": 0.833
+  },
+  "e5-small": {
+   "dentro_min": 0.84,
+   "dentro_media": 0.879,
+   "fora_media": 0.811,
+   "fora_max": 0.832,
+   "folga_min_dentro_menos_max_fora": 0.008,
+   "auc": 1.0
+  },
+  "paraphrase-MiniLM": {
+   "dentro_min": 0.361,
+   "dentro_media": 0.625,
+   "fora_media": 0.358,
+   "fora_max": 0.436,
+   "folga_min_dentro_menos_max_fora": -0.074,
+   "auc": 0.953
+  }
+ },
+ "parafrases": {
+  "BM25": {
+   "Q1": null,
+   "Q2": null,
+   "Q3": null,
+   "Q4": null,
+   "Q5": 1,
+   "Q6": null,
+   "Q7": null,
+   "Q8": null
+  },
+  "LSA": {
+   "Q1": null,
+   "Q2": 8,
+   "Q3": 5,
+   "Q4": null,
+   "Q5": 3,
+   "Q6": null,
+   "Q7": null,
+   "Q8": null
+  },
+  "Híbrido BM25+LSA": {
+   "Q1": null,
+   "Q2": null,
+   "Q3": null,
+   "Q4": null,
+   "Q5": 2,
+   "Q6": null,
+   "Q7": null,
+   "Q8": null
+  },
+  "e5-small": {
+   "Q1": 4,
+   "Q2": 1,
+   "Q3": 2,
+   "Q4": 4,
+   "Q5": 2,
+   "Q6": 6,
+   "Q7": 2,
+   "Q8": 3
+  },
+  "Híbrido BM25+e5-small": {
+   "Q1": null,
+   "Q2": 4,
+   "Q3": null,
+   "Q4": 4,
+   "Q5": 1,
+   "Q6": 6,
+   "Q7": null,
+   "Q8": null
+  },
+  "paraphrase-MiniLM": {
+   "Q1": 1,
+   "Q2": null,
+   "Q3": 2,
+   "Q4": 1,
+   "Q5": 3,
+   "Q6": 9,
+   "Q7": 4,
+   "Q8": 9
+  },
+  "Híbrido BM25+paraphrase-MiniLM": {
+   "Q1": null,
+   "Q2": 7,
+   "Q3": null,
+   "Q4": 2,
+   "Q5": 1,
+   "Q6": 9,
+   "Q7": null,
+   "Q8": null
+  }
+ }
+}

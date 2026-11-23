@@ -1,0 +1,13 @@
+{
+  "sobre": "8 consultas de paráfrase escritas sem as palavras do documento certo (sinônimos e outra forma de perguntar). Cada uma com o documento e a página esperados.",
+  "consultas": [
+    {"id": "Q1", "pergunta": "Em que momento o armazém do bairro encerra o expediente nos dias úteis?", "esperados": [{"doc": "horarios-funcionamento", "pagina": 1}], "troca": "mercadinho/fecha/segunda a sexta"},
+    {"id": "Q2", "pergunta": "Por quantos dias a cooperativa me cede uma máquina de furar parede?", "esperados": [{"doc": "biblioteca-ferramentas", "pagina": 1}], "troca": "furadeira/prazo/empréstimo"},
+    {"id": "Q3", "pergunta": "Quanto sai por cada dia a mais que eu ficar com o equipamento emprestado?", "esperados": [{"doc": "biblioteca-ferramentas", "pagina": 2}], "troca": "atraso/devolução/ferramenta"},
+    {"id": "Q4", "pergunta": "Posso ser ressarcido em cédulas?", "esperados": [{"doc": "trocas-devolucoes", "pagina": 2}], "troca": "reembolso em dinheiro vivo"},
+    {"id": "Q5", "pergunta": "Por quanto tempo minhas informações pessoais ficam arquivadas depois que eu saio?", "esperados": [{"doc": "politica-privacidade", "pagina": 1}], "troca": "dados/guardados/desligamento"},
+    {"id": "Q6", "pergunta": "Quando posso deixar as latinhas de refrigerante para reaproveitamento?", "esperados": [{"doc": "coleta-reciclagem", "pagina": 1}], "troca": "latas de alumínio/quarta-feira/ponto de coleta"},
+    {"id": "Q7", "pergunta": "Posso pagar para não ter que ajudar nas atividades da cooperativa?", "esperados": [{"doc": "voluntariado", "pagina": 1}], "troca": "compensar R$ 20 por hora não cumprida"},
+    {"id": "Q8", "pergunta": "Vocês levam as compras até a minha residência no fim de semana?", "esperados": [{"doc": "politica-entregas", "pagina": 1}], "troca": "entrega/sábados/segunda a sexta"}
+  ]
+}
