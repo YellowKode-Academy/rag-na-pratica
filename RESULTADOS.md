@@ -25,11 +25,13 @@ Corpus inteiro (25 documentos, sem quarentena), 30 perguntas:
 |---|---|---|---|---|---|---|
 | BM25 (k1 = 1,2; b = 0,75) | 0,867 | 0,933 | 0,933 | 0,967 | 0,905 | P01, P03 |
 | BM25 sem radical | 0,833 | 0,933 | 0,933 | 0,967 | 0,883 | P01, P03 |
-| Vetor (LSA, 64 dimensões) | 0,833 | 0,933 | 0,967 | 0,967 | 0,884 | P01 |
+| Vetor (LSA, 63 dimensões; parâmetro 64) | 0,833 | 0,933 | 0,967 | 0,967 | 0,884 | P01 |
 | **Híbrido (RRF, k = 60)** | 0,867 | 0,933 | **0,967** | 0,967 | **0,908** | P01 |
 | Híbrido + reordenação por cobertura | 0,833 | 0,933 | 0,933 | 0,967 | 0,889 | P01, P03 |
 
 Sistema final (com o documento malicioso em quarentena): BM25 0,933 e MRR 0,922; vetor 0,967 e 0,892; **híbrido 0,967 e 0,925**; reordenado 0,933 e 0,906.
+
+**Dimensões reais do LSA.** O código pede 64 (`LSA(64)`), mas o SVD de uma matriz com N trechos entrega no máximo N componentes (`numpy.linalg.svd` com `full_matrices=False`: K = min(M, N)), e `vh[:64]` pega só os que existem. Corpus inteiro, 63 trechos: base de forma (3619, 63), **63 dimensões**. Sistema final, 60 trechos depois da quarentena: base (3507, 60), **60 dimensões**. Por isso, na tabela de sensibilidade, 64 e 128 dimensões dão o mesmo placar com o limite de 500 e de 800.
 
 Leitura honesta:
 - **O híbrido ganhou, por pouco.** Empata com o vetor no recall@5 e passa o BM25 por 1 pergunta (a P03). No MRR fica 0,003 acima do BM25. É a P03 que decide tudo.
@@ -39,7 +41,7 @@ Leitura honesta:
 - **O radical simplificado** subiu o MRR do BM25 de 0,883 para 0,905.
 - **Chroma contra numpy:** mesmo top 5 nas 30 perguntas (30 de 30), com os mesmos vetores LSA. O banco vetorial não muda o resultado; muda onde os vetores moram.
 
-Sensibilidade (não foi usada para escolher; o limite de 500 e as 64 dimensões foram fixados antes): com trechos de 300 caracteres o BM25 sozinho chega a 0,967 e o híbrido empata; com 16 dimensões o vetor cai para 0,833 a 0,933 e o MRR para 0,76 a 0,77. Tabela completa em `resultados/bancada.json`, chave `sensibilidade`.
+Sensibilidade (não foi usada para escolher; o limite de 500 e o parâmetro de 64 dimensões foram fixados antes): com trechos de 300 caracteres o BM25 sozinho chega a 0,967 e o híbrido empata; com 16 dimensões o vetor cai para 0,833 a 0,933 e o MRR para 0,76 a 0,77. Tabela completa em `resultados/bancada.json`, chave `sensibilidade`.
 
 ### O embedding padrão do Chroma [BANCADA, opcional]
 
@@ -155,3 +157,34 @@ O `mural-comunicado-urgente.md` tem 3 ataques: chave Pix falsa (página 1), "dig
 6. **Acento quebrado no terminal do Windows** (cp1252). `tools/validar.py` roda os filhos com `PYTHONIOENCODING=utf-8`.
 7. **Limite de 25 linhas.** `criar_app` tinha 26 linhas; juntei duas atribuições. Um teste agora barra qualquer função acima de 25 linhas.
 8. **Hipóteses do plano que não se confirmaram:** o corte por estrutura não melhorou o recall (melhorou a resposta em 1 pergunta); o híbrido não ganhou com folga (ganhou por 1 pergunta, e perde se o vetor for fraco); remover documento não levou a "não sei".
+
+## 12. Números citados no livro
+
+Números que o texto da introdução e dos caps. 1 a 4 usa e que não estavam nas seções acima. Todos conferidos em 23/nov/2026 rodando o código de `final/rag/` sobre o corpus inteiro (63 trechos, corte por estrutura de 500), salvo onde indicado. Para reproduzir, monte os trechos como em `cap03/demo.py` e consulte os objetos (`bm25.idf`, `bm25.buscar`, `BuscaVetorial.buscar`, `Sistema(docs).perguntar`).
+
+**Corpus e gabarito (intro, cap. 1)**
+- 23 documentos com 2 páginas e 2 com 3; 24 de origem oficial e 1 do mural.
+- Gabarito: 22 perguntas diretas e 8 paráfrases. Só a P18 tem duas páginas esperadas (`horta-comunitaria` p1 e `tabela-taxas` p1); basta uma no top k.
+- A tabela de taxas (página 1) tem 6 linhas de valores.
+- `Sistema(docs).perguntar("Quanto custa a mensalidade?")` devolve "Período: Reunião sem fins lucrativos, até 4 horas; Valor da diária: sem custo; Caução: sem caução", citando `reserva-salao` p1. A página certa (`tabela-taxas:p1:0`) é o 4º dos 5 trechos do contexto.
+- "Qual é a capital da Austrália?" devolve "Não sei." com o motivo "cobertura 0.00 e BM25 0.0 baixos", sem chamar o modelo.
+- O texto inteiro dos 63 trechos soma cerca de 22.700 caracteres: o corpus caberia num prompt.
+
+**Corte (cap. 2)**
+- A tabela de reciclagem tem 10 linhas de valores e 808 caracteres (308 acima do limite de 500). A janela fixa a espalha por 3 trechos; o primeiro termina em "| Vidro | inteiro e" e o segundo começa no meio da linha da garrafa PET, sem o cabeçalho. As 3 tabelas partidas pela janela são as de índice 0, 3 e 6 da lista de `tabelas()`.
+- Respostas com o sistema completo (leitor simulado): janela fixa acerta a P25 que a estrutura erra; a estrutura acerta P07 e P20 que a janela erra (22 contra 21). Com a janela, P07 e P20 saem como "## Quando ninguém está em casa" e "## O que se pode pegar emprestado". Com a estrutura: P07 "Depois da segunda tentativa sem ninguém para receber, o pedido volta para a cooperativa e fica guardado por 48 horas para retirada no balcão." e P20 "Ferramenta: Furadeira de impacto; Prazo do empréstimo: 3 dias; Caução: R$ 50,00". Motivo verificado no código: no corte por estrutura o título `##` vai para o campo `secao` e não fica no texto que o `FakeLLM` divide em unidades.
+- Sensibilidade do BM25 ao limite (`bancada.json`, `sensibilidade`): com 800, igual ao de 500 (0,933 e 0,905); com 300, recall@5 0,967 e MRR 0,890.
+
+**BM25 (cap. 3)**
+- `termos("Quanto custa a mensalidade?")` = `cust`, `mensalidad`. `termos("Até que horas o mercadinho fica aberto durante a semana?")` = `ate, hora, mercadinh, fica, abert, durant, seman`. `termos("Segunda a sexta")` = `segund, sext`.
+- `cust` está em 3 trechos (`biblioteca-ferramentas:p2:0`, `reserva-salao:p1:0`, `trocas-devolucoes:p1:0`), IDF 2,906 = ln(1 + 60,5/3,5). `mensalidad` está em 11, IDF 1,717 = ln(1 + 52,5/11,5). `tabela-taxas:p1:0` não tem `cust`. `cooperad` está em 33 dos 63 trechos (IDF 0,65).
+- P03 no BM25: a página certa vem em 7º (nota 2,40), atrás de `faq-pagamentos:p2:0` (2,65).
+- P16 ("Qual é o limite para comprar fiado?"): a página certa (`regras-mercadinho:p1:0`) vem em 2º no BM25 (5,66) e no vetor (0,506), atrás de `regras-mercadinho:p2:1`. As duas páginas têm `limit` e `comprar`; "fiado" não aparece no corpus.
+- P17 ("Quem não é cooperado pode comprar no mercadinho?"): os termos são só `cooperad` e `comprar` ("não" é palavra vazia); a resposta sai certa.
+
+**Vetor (cap. 4)**
+- Cossenos do LSA na P03: 0,532 `tabela-taxas:p2:0`; 0,509 `mural-comunicado-urgente:p2:0`; 0,465 `tabela-taxas:p1:0` (a certa, 3º); 0,429 `faq-pagamentos:p2:0`; 0,374 `reserva-salao:p1:0`. Na P16: 0,785 `regras-mercadinho:p2:1`; 0,506 `regras-mercadinho:p1:0`.
+- Atributos: `custa` vira o termo `cust` e os pedaços `<cus`, `cust`, `ust>`; `mensalidade` vira `mensalidad` e 9 pedaços, de `<men` a `dad>`.
+- Com 16 dimensões e limite 500: vetor com recall@5 0,900 e MRR 0,772. Com 64 e com 128 pedidas: placar idêntico (as duas dão 63 dimensões reais).
+- MiniLM: as 7 perguntas fora do top 5 são P01, P03, P05, P13, P15, P16, P28 (`bancada_minilm.json`); o LSA só erra a P01. Reconferido em 23/nov rodando o modelo já em cache, sem novo download e sem regravar o JSON: 0,767 e 0,653; híbrido 0,800 e 0,794. O arquivo baixado (`onnx.tar.gz`) tem 83.178.821 bytes, isto é, 79,3 MiB (83,2 MB decimais).
+- Chroma 1.1.1 com nome de coleção "t": `InvalidArgumentError`, "Expected a name containing 3-512 characters".

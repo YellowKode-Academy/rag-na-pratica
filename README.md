@@ -85,7 +85,7 @@ Os arquivos dentro de `capNN/` são cópias dos módulos de `final/rag/` que nas
 
 ## Sobre os embeddings
 
-`embeddings.py` não é um modelo neural. É LSA (análise semântica latente): TF-IDF de palavras e de pedaços de 4 letras, reduzido a 64 dimensões por SVD com `numpy.linalg.svd`. Ele aprende quais termos andam juntos neste corpus e por isso não sabe sinônimo que o corpus não mostra. Foi escolhido porque roda em qualquer máquina, sem download, e dá o mesmo resultado sempre.
+`embeddings.py` não é um modelo neural. É LSA (análise semântica latente): TF-IDF de palavras e de pedaços de 4 letras, reduzido por SVD com `numpy.linalg.svd`. O código pede 64 dimensões (`LSA(64)`), mas o SVD entrega no máximo uma dimensão por trecho de treino, e `vh[:64]` pega só as que existem. Na bancada (63 trechos) o embedding tem **63 dimensões**; no sistema final, com os 3 trechos do mural em quarentena (60 trechos), tem **60**. Confira com `modelo.base.shape`. Ele aprende quais termos andam juntos neste corpus e por isso não sabe sinônimo que o corpus não mostra. Foi escolhido porque roda em qualquer máquina, sem download, e dá o mesmo resultado sempre.
 
 O embedding padrão do Chroma (`all-MiniLM-L6-v2`) foi medido à parte em `tools/bancada_minilm.py`: precisa baixar 79,3 MB na primeira vez e, por ser treinado em inglês, ficou abaixo do LSA neste corpus em português (ver `RESULTADOS.md`). Para produção em português, avalie um modelo multilíngue com o mesmo gabarito.
 
