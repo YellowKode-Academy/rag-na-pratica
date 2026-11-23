@@ -41,9 +41,14 @@ def test_citacao_inventada_e_descartada():
     trechos = [_trecho("A mensalidade custa R$ 45,00.")]
     falsa = json.dumps({"resposta": "Custa R$ 30,00.", "citacoes": [{"documento": 1, "trecho": "custa R$ 30,00"}]})
     fora = json.dumps({"resposta": "Custa R$ 45,00.", "citacoes": [{"documento": 9, "trecho": "R$ 45,00"}]})
-    for bruto in (falsa, fora):
+    curta = json.dumps({"resposta": "Custa R$ 45,00.", "citacoes": [{"documento": 1, "trecho": "mensalidade"}]})
+    for bruto in (falsa, fora, curta):
         r = interpretar(bruto, trechos)
         assert r.nao_sei and r.motivo == "resposta sem citação válida"
+    citada = [{"documento": 1, "trecho": "A mensalidade custa R$ 45,00."}]
+    inventada = json.dumps({"resposta": "A mensalidade custa R$ 99,00.", "citacoes": citada})
+    assert interpretar(inventada, trechos).motivo == "número da resposta fora do trecho citado"
+    assert not interpretar(json.dumps({"resposta": "Custa R$ 45,00.", "citacoes": citada}), trechos).nao_sei
 
 
 def test_perguntas_fora_do_escopo_recebem_nao_sei(sistema, gabarito):

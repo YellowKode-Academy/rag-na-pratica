@@ -1,8 +1,10 @@
 """Cap. 8: dizer "não sei". A decisão vem da busca, antes de gastar uma chamada ao modelo.
 
 Dois sinais: a cobertura (que fração do peso da pergunta aparece no melhor trecho) e a nota
-BM25 do primeiro colocado. Sozinho, cada um errou 1 das 35 perguntas do gabarito; juntos,
-nenhuma (tools/bancada.py, seção "limiar"). O cosseno do vetor não serviu para isso.
+BM25 do primeiro colocado. Sozinho, nenhum separou as 35 perguntas do gabarito: no melhor
+limiar da varredura, a cobertura erra 1 (com 0,25, responde a F04) e a nota BM25 erra 2 (com
+5,0, recusa a P03 e a P13). Juntos, 0 erros (tools/bancada.py, medir_limiar). O cosseno do
+vetor errou no mínimo 5 e não serviu para isso.
 Atenção: a nota BM25 não é normalizada e muda com o tamanho do corpus. Recalibre ao crescer.
 """
 from .hibrido import cobertura

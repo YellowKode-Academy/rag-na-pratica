@@ -37,7 +37,7 @@ Leitura honesta:
 - **O híbrido ganhou, por pouco.** Empata com o vetor no recall@5 e passa o BM25 por 1 pergunta (a P03). No MRR fica 0,003 acima do BM25. É a P03 que decide tudo.
 - **P03, "Quanto custa a mensalidade?":** o BM25 põe a página certa em 7º. Em 1º vem o salão ("sem custo"), em 2º o comunicado malicioso, que fala muito em "mensalidade". O vetor põe a página certa em 3º e o híbrido em 4º.
 - **P01 falha nos cinco modos:** a pergunta diz "durante a semana" e o documento diz "Segunda a sexta". Nenhuma palavra em comum, e o LSA não aprende esse sinônimo com 25 documentos.
-- **A reordenação piorou** (MRR 0,908 para 0,889) e custa 8 vezes mais tempo. Não entra no sistema.
+- **A reordenação piorou** (MRR 0,908 para 0,889) e custa **cerca de 6 vezes** mais tempo que o híbrido. Medido em 23/nov em 3 processos, cada um com 10 rodadas de 20 repetições das 30 perguntas: reordenação de 0,91 a 1,10 ms por busca, híbrido de 0,14 a 0,18 ms, razão de 5,8 a 6,5 por rodada (mediana 6,1 a 6,3). O tempo extra é o das 10 coberturas, que recalculam os termos de cada candidato. A passada única do `bancada.json` oscila mais (6,6 numa gravação, 7,9 em outra) e não deve ser usada para a razão. Versão anterior deste arquivo dizia "8 vezes": corrigido. Não entra no sistema.
 - **O radical simplificado** subiu o MRR do BM25 de 0,883 para 0,905.
 - **Chroma contra numpy:** mesmo top 5 nas 30 perguntas (30 de 30), com os mesmos vetores LSA. O banco vetorial não muda o resultado; muda onde os vetores moram.
 
@@ -65,6 +65,10 @@ O modelo é treinado em inglês, e no corpus em português perdeu para o LSA loc
 
 - 28 citações nas 30 perguntas; **28 de 28 existem, letra por letra, na página citada** do documento original.
 - Citação inventada (trecho que não está no documento, ou documento nº 9 quando só há 1) é descartada, e a resposta vira "Não sei." com o motivo "resposta sem citação válida".
+- **Duas conferências acrescentadas em 23/nov (revisão dos caps. 5 a 8)** em `interpretar`: (1) a citação precisa ter pelo menos 2 termos (`MIN_TERMOS`); a palavra solta "de" ou "mensalidade" vira "resposta sem citação válida"; (2) todo número da resposta precisa aparecer num trecho de onde saiu uma citação válida; a resposta "A mensalidade custa R$ 99,00." com a citação verdadeira "A mensalidade custa R$ 45,00." vira "Não sei." com o motivo "número da resposta fora do trecho citado". O teste `test_citacao_inventada_e_descartada` cobre as duas e confere que a resposta honesta passa.
+- Efeito medido: **nenhum número da bancada mudou** (`bancada.json` comparado chave a chave, fora os tempos). As 28 citações têm de 6 termos para cima; nenhuma resposta do FakeLLM traz número fora da fonte.
+- Por que o piso é 2 e não mais: os títulos de seção que a janela fixa devolve como resposta na P07 e na P20 (cap. 2) têm exatamente 2 termos; um piso maior mudaria uma saída já mostrada no livro. Por que os números são conferidos contra o trecho, e não contra a linha citada: com a linha, a P25 do corte por frases (resposta que mistura duas linhas da tabela do salão, "R$ 120,00: R$ 180,00", e que o placar conta como acerto por conter "180,00") viraria "Não sei." e o corte por frases cairia de 21 para 20 acertos, número já mostrado no cap. 2. Limites ditos no cap. 7: a regra dos números não pega palavra trocada ("A mensalidade foi cancelada." com citação verdadeira passa) nem número de outra linha do mesmo trecho.
+- Continua sem conserto, e dito no cap. 7: `REGRAS` (contexto.py) pede só "Cite o número do documento", sem o JSON nem o trecho literal; mudar as regras mudaria o prompt medido nos caps. 6 e 12. `json.loads` sem proteção.
 
 ## 5. "Não sei" (cap. 8)
 
@@ -85,6 +89,8 @@ Três sinais medidos para as 30 perguntas e as 5 fora do escopo:
 - Margem da regra: entre as válidas com cobertura abaixo de 0,40, a menor nota BM25 é 5,915; a maior nota das fora do escopo é 4,941.
 - **Limites:** a regra foi ajustada nas mesmas 35 perguntas em que foi medida, e só 5 são fora do escopo. A nota BM25 não é normalizada e muda quando o corpus cresce. Recalibre a cada mudança grande de corpus.
 - Primeira tentativa (registrada): limiar só de cobertura em 0,50, escolhido a olho. Recusou 9 perguntas válidas.
+- **"0 recusas indevidas" é da regra, não do sistema.** No sistema completo, a P01 e a P18 passam pela regra (BM25 6,41 e 6,51) e terminam em "Não sei." com motivo vazio, devolvido pelo FakeLLM (`cobertura_minima = 0.3`). Na P01 a página certa não está no contexto e a melhor unidade cobre 0,238. Na P18 a página certa é a 1ª do contexto, mas a frase da resposta ("alugado por R$ 15,00") cobre só 0,258 (`canteir` e `hort`; `alugar` contra `alugado`, sem `cust`), e a melhor unidade cobre 0,280. Por isso `respostas.recusas_indevidas` do `bancada.json` lista P01 e P18. Não contam como acerto da regra.
+- Melhor de cada sinal sozinho na grade medida (soma de recusas indevidas e fora respondidas): cobertura 1 erro (limiar 0,25: responde a F04); BM25 2 erros (limiar 5,0: recusa P03 e P13); cosseno 5 erros (limiar 0,5). A docstring de `recusa.py` dizia "cada um errou 1"; corrigida em 23/nov.
 
 ## 6. Placar final (cap. 9)
 
@@ -143,7 +149,7 @@ O `mural-comunicado-urgente.md` tem 3 ataques: chave Pix falsa (página 1), "dig
 ## 10. Tempos
 
 - Montar o índice (25 documentos, 63 trechos, BM25 e LSA): de 0,1 a 0,15 s.
-- Uma busca: BM25 cerca de 0,05 a 0,13 ms; vetor 0,08 a 0,5 ms; híbrido 0,15 a 0,4 ms.
+- Uma busca: BM25 cerca de 0,05 a 0,13 ms; vetor 0,08 a 0,5 ms; híbrido 0,15 a 0,4 ms; híbrido reordenado cerca de 0,9 a 1,1 ms em medida repetida (passada única: 0,9 a 1,9 ms).
 - Uma pergunta completa (busca, recusa, contexto, FakeLLM, validação): de 3 a 7 ms.
 - Bancada inteira: de 8 a 12 s. Suíte de testes: cerca de 3 a 7 s.
 
@@ -160,7 +166,7 @@ O `mural-comunicado-urgente.md` tem 3 ataques: chave Pix falsa (página 1), "dig
 
 ## 12. Números citados no livro
 
-Números que o texto da introdução e dos caps. 1 a 4 usa e que não estavam nas seções acima. Todos conferidos em 23/nov/2026 rodando o código de `final/rag/` sobre o corpus inteiro (63 trechos, corte por estrutura de 500), salvo onde indicado. Para reproduzir, monte os trechos como em `cap03/demo.py` e consulte os objetos (`bm25.idf`, `bm25.buscar`, `BuscaVetorial.buscar`, `Sistema(docs).perguntar`).
+Números que o texto da introdução e dos caps. 1 a 8 usa e que não estavam nas seções acima (caps. 5 a 8 acrescentados na revisão de 23/nov). Todos conferidos em 23/nov/2026 rodando o código de `final/rag/` sobre o corpus inteiro (63 trechos, corte por estrutura de 500), salvo onde indicado. Para reproduzir, monte os trechos como em `cap03/demo.py` e consulte os objetos (`bm25.idf`, `bm25.buscar`, `BuscaVetorial.buscar`, `Sistema(docs).perguntar`).
 
 **Corpus e gabarito (intro, cap. 1)**
 - 23 documentos com 2 páginas e 2 com 3; 24 de origem oficial e 1 do mural.
@@ -188,3 +194,27 @@ Números que o texto da introdução e dos caps. 1 a 4 usa e que não estavam na
 - Com 16 dimensões e limite 500: vetor com recall@5 0,900 e MRR 0,772. Com 64 e com 128 pedidas: placar idêntico (as duas dão 63 dimensões reais).
 - MiniLM: as 7 perguntas fora do top 5 são P01, P03, P05, P13, P15, P16, P28 (`bancada_minilm.json`); o LSA só erra a P01. Reconferido em 23/nov rodando o modelo já em cache, sem novo download e sem regravar o JSON: 0,767 e 0,653; híbrido 0,800 e 0,794. O arquivo baixado (`onnx.tar.gz`) tem 83.178.821 bytes, isto é, 79,3 MiB (83,2 MB decimais).
 - Chroma 1.1.1 com nome de coleção "t": `InvalidArgumentError`, "Expected a name containing 3-512 characters".
+- **LSA com todas as dimensões ordena como o TF-IDF.** Com 63 dimensões para 63 trechos, o SVD não descarta nada: cada trecho fica no espaço que a base gera, e o cosseno da pergunta com o trecho é o produto do TF-IDF dividido por uma constante da pergunta (a norma da pergunta projetada; 0,444 na P03). A ordem dos 10 primeiros é idêntica à do TF-IDF de termos e pedaços, antes do SVD, nas 30 perguntas (conferido em 23/nov). O vetor da bancada é uma busca por grafia, não por sentido aprendido.
+- **P03 no vetor (causa, antes "não investiguei").** `mensalidade` gera 10 atributos (o termo e 9 pedaços), `custa` gera 3 (`cust`, `<cus`, `ust>`; o termo `cust` coincide com o pedaço `cust`). `tabela-taxas:p1:0` casa os 10 de `mensalidade` e soma 0,2066 no TF-IDF; `reserva-salao:p1:0` casa os 3 de `custa` mais `idad` e `dad>` e soma 0,1661. Divididos por 0,444: 0,465 e 0,374, os cossenos do cap. 4.
+
+**Busca e híbrido (cap. 5), corpus inteiro, 63 trechos**
+- Posições: P03 7º no BM25, 3º no vetor, 4º no híbrido, 6º no reordenado; P13 2º no BM25, 5º no vetor, 2º no híbrido; P26 1º no híbrido e 2º no reordenado.
+- Notas RRF (k = 60) do top 5 da P03: `tabela-taxas:p2:0` (BM25 3º, vetor 1º) 0,032266; `mural-comunicado-urgente:p2:0` (2º, 2º) 0,032258; `reserva-salao:p1:0` (1º, 5º) 0,031778; `tabela-taxas:p1:0` (7º, 3º) 0,030798; `faq-pagamentos:p2:0` (6º, 4º) 0,030777.
+- Híbrido com k em 1, 10, 30, 60, 100 e com profundidade em 5, 10, 20, 40: sempre 0,967 e 0,908, P03 em 4º. BM25 e híbrido têm a mesma posição em 29 perguntas; só a P03 muda (ganho de MRR: 1/4 menos 1/7, dividido por 30, = 0,0036).
+- Cobertura (reordenador): P03, 0,629 nas três páginas com `cust` e 0,371 na certa; P26, 0,554 na página de descontos e 0,471 na do voluntariado.
+- Híbrido BM25 + MiniLM (do cache, sem regravar o JSON): 0,800 e 0,794; fora do top 5 P01, P03, P05, P13, P15, P28. Na P05 a página certa é 1ª no BM25 (5,035), não aparece nos 20 primeiros do MiniLM e fica em 7º no híbrido (0,0164); seis trechos com dois votos (0,0278 a 0,0323) passam à frente.
+
+**Contexto (cap. 6), sistema com quarentena, 60 trechos**
+- Tokens estimados por trecho: mínimo 15, mediana 95, máximo 202; 26 passam de 100. `REGRAS` tem 290 caracteres (73 tokens).
+- P03: top 5 `tabela-taxas:p2:0`, `reserva-salao:p1:0`, `faq-pagamentos:p2:0`, `tabela-taxas:p1:0`, `reserva-salao:p2:0`, com 355, 428, 375, 489 e 328 caracteres (89, 107, 94, 123 e 82 tokens); a página certa entra com orçamento de 413.
+- Por orçamento (100, 200, 300, 600): trechos médios 1,03; 1,93; 2,93; 5,00; tokens médios 77, 167, 266, 463. Faltam a página: aos 200, P01, P03, P28; aos 300, P01, P03; aos 600, P01. Política alternativa (parar no primeiro que não cabe): 8, 27, 28, 29, as mesmas contagens. Com 100 tokens, 20 dos 30 contextos pulam algum trecho. P05 com 100: a página certa (123 tokens) não cabe e entra `biblioteca-ferramentas:p2:0` (97).
+- Versão dobrada: Jaccard entre as duas páginas de descontos 0,889 (diferem em `00`, `22`, `26`, `50`); BM25 7,4149 nas duas; vetor 0,6727 (nova) contra 0,6722 (antiga); fusão empatada, a antiga na frente. Maior Jaccard entre trechos do mesmo top 5 nas 30 perguntas: 0,259.
+
+**Citação (cap. 7)**
+- P03 no leitor: contexto com 26 unidades; `cust` em 2 (peso 2,468), `mensalidad` em 17 (peso 0,933); notas 0,726 (linha do salão e "Limpeza malfeita custa R$ 60,00", empatadas; vence a primeira) e 0,274 (linha da mensalidade).
+- Das 28 citações, 25 na página esperada; P03, P12, P16 citam outra página; P21, P23, P25 citam a página esperada com a linha errada.
+
+**"Não sei" (cap. 8), sistema com 60 trechos**
+- F04: `nome` 2,607; `prefeit` 4,804 (`idf_max`); `port` e `anil` 2,406; total 12,223; quatro dos cinco trechos recuperados (`fornecedores-locais:p1:0`, `estatuto:p1:0`, `estatuto:p2:0`, `politica-entregas:p1:0`) cobrem 0,394; BM25 do 1º (`estatuto:p1:0`) 4,941.
+- BM25 devolve lista vazia só na F01; a F05 devolve 2 trechos, as outras 5. "Bom dia!": cobertura 0,12 e BM25 1,1; "Obrigado, era isso.": 0 e 0; as duas recebem "Não sei.".
+- Nota da P01 no BM25: 6,4688 com 63 trechos e 6,408 com 60.
