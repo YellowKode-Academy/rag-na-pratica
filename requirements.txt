@@ -1,0 +1,9 @@
+# Versões instaladas e usadas nos testes do livro (Python 3.12.10, Windows 11, 23/nov/2026).
+numpy==2.4.6
+chromadb==1.1.1
+fastapi==0.136.1
+httpx==0.28.1
+pydantic==2.12.5
+pytest==9.0.3
+# Só para subir a API de verdade (opcional):
+uvicorn==0.47.0

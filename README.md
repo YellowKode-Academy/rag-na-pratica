@@ -2,7 +2,7 @@
 
 Código testado do livro **RAG na Prática com Python**, de Kelvin Baumhardt Biffi (série IA na Prática, YellowKode Academy). Um sistema de perguntas e respostas sobre documentos que cita a página de onde tirou a resposta, diz "não sei" quando não achou e tem um placar de testes que mostra se uma mudança melhorou ou piorou.
 
-**Tudo roda offline e sem conta paga.** O modelo de linguagem é o `FakeLLM`, simulado e determinístico. Os embeddings são locais (LSA com numpy). A troca por um modelo real é um ponto só (`Sistema(llm=...)`), e o que dependeria dele está marcado como `[BANCADA]` no livro.
+**Tudo roda offline e sem conta paga.** O modelo de linguagem é o `FakeLLM`, simulado e determinístico. Os embeddings são locais (LSA com numpy). A troca por um modelo real é o parâmetro `llm` do `Sistema`; o repositório traz um adaptador pronto, `final/rag/llm_real.py` (capítulo 7), **não medido com modelo real no livro** (ver a seção "Modelo real").
 
 ## A cooperativa é inventada
 
@@ -23,12 +23,12 @@ O corpus descreve a **Cooperativa Mutirão Vila Sabiá**, de Porto Anil. Coopera
 | pytest | 9.0.3 | testes |
 | uvicorn | 0.47.0 | só para subir a API de verdade (opcional) |
 
-Nesta máquina tudo já estava instalado; nada foi instalado para o livro. Em outra máquina:
+Nesta máquina tudo já estava instalado; nada foi instalado para o livro. As versões exatas estão em `requirements.txt`. Em outra máquina:
 
 ```
 python -m venv .venv
 .venv\Scripts\activate          (Linux e macOS: source .venv/bin/activate)
-pip install numpy chromadb fastapi httpx pydantic pytest uvicorn
+pip install -r requirements.txt
 ```
 
 ## Como rodar
@@ -36,7 +36,7 @@ pip install numpy chromadb fastapi httpx pydantic pytest uvicorn
 Na raiz do repositório:
 
 ```
-python -m pytest -q tests        39 testes
+python -m pytest -q tests        46 testes (45 passam; 1, o do modelo real, fica pulado)
 python tools/validar.py          testes + demos dos 12 capítulos + bancada; escreve VALIDACAO.md
 python tools/bancada.py          só a bancada; grava resultados/bancada.json
 python cap05/demo.py             o resultado medido de um capítulo (troque o número)
@@ -44,6 +44,8 @@ cd final && uvicorn servidor:app sobe a API (POST /perguntar, GET /saude)
 ```
 
 No Windows, se o terminal mostrar acento quebrado, rode antes `set PYTHONIOENCODING=utf-8`.
+
+**Não edite `corpus/` ou `gabarito/` com a suíte rodando.** A fixture lê o corpus uma vez por sessão. Um arquivo sem a linha de origem ou sem título derruba o carregamento com o nome dele (`ValueError: rascunho.md: ...`); um arquivo lido no meio de uma gravação é lido de novo uma vez. Um arquivo gravado pela metade, mas já com cabeçalho e título, não tem como ser reconhecido: os testes de número falham. Se outro programa grava no corpus, grave num arquivo temporário e troque o nome no fim.
 
 ## Estrutura
 
@@ -63,6 +65,8 @@ resultados/             saída da bancada em JSON
 notas/                  rodadas de medição guardadas durante a construção
 experimentos/           medições à parte, fora do pipeline do livro (embedding multilíngue, cap. 4)
 RESULTADOS.md           os números medidos e o que deu errado no caminho
+requirements.txt        as versões exatas testadas
+LICENSE                 MIT (proposta; ver "Licença")
 ```
 
 Os arquivos dentro de `capNN/` são cópias dos módulos de `final/rag/` que nascem naquele capítulo, para leitura. Eles usam importação relativa; rode pelo `demo.py` do capítulo ou pelo `final/`.
@@ -77,7 +81,7 @@ Os arquivos dentro de `capNN/` são cópias dos módulos de `final/rag/` que nas
 | 4 | `embeddings.py`, `vetores.py` | LSA local, busca por cosseno com numpy e com Chroma |
 | 5 | `hibrido.py` | fusão por posição (RRF) e reordenação por cobertura |
 | 6 | `contexto.py` | duplicata, orçamento de tokens, prompt numerado |
-| 7 | `llm.py`, `citacao.py` | FakeLLM e conferência de citação |
+| 7 | `llm.py`, `citacao.py`, `llm_real.py` | FakeLLM, conferência de citação e o adaptador para modelo real |
 | 8 | `recusa.py` | "não sei" com dois sinais da busca |
 | 9 | `avaliacao.py` | recall@k e MRR no gabarito |
 | 10 | `defesas.py` | quarentena de trecho suspeito e validação da saída |
@@ -88,7 +92,7 @@ Os arquivos dentro de `capNN/` são cópias dos módulos de `final/rag/` que nas
 
 `embeddings.py` não é um modelo neural. É LSA (análise semântica latente): TF-IDF de palavras e de pedaços de 4 letras, reduzido por SVD com `numpy.linalg.svd`. O código pede 64 dimensões (`LSA(64)`), mas o SVD entrega no máximo uma dimensão por trecho de treino, e `vh[:64]` pega só as que existem. Na bancada (63 trechos) o embedding tem **63 dimensões**; no sistema final, com os 3 trechos do mural em quarentena (60 trechos), tem **60**. Confira com `modelo.base.shape`. Com todas as dimensões que o corpus permite, o SVD não descarta nada, e a ordem dos trechos fica idêntica à do TF-IDF de termos e pedaços (conferido nas 30 perguntas; ver `RESULTADOS.md`, seção 12): na prática, é uma busca por grafia, mais fina que a do BM25. Não sabe sinônimo que o corpus não mostra. Foi escolhido porque roda em qualquer máquina, sem download, e dá o mesmo resultado sempre.
 
-O embedding padrão do Chroma (`all-MiniLM-L6-v2`) foi medido à parte em `tools/bancada_minilm.py`: precisa baixar 79,3 MB na primeira vez e, por ser treinado em inglês, ficou abaixo do LSA neste corpus em português (ver `RESULTADOS.md`). Um modelo multilíngue foi medido à parte: ver a seção seguinte.
+O embedding padrão do Chroma (`all-MiniLM-L6-v2`) foi medido à parte em `tools/bancada_minilm.py`: precisa baixar 79,3 MB na primeira vez e, sendo um modelo marcado como de inglês na página oficial (`language: en`, https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), ficou abaixo do LSA neste corpus em português (ver `RESULTADOS.md`). Um modelo multilíngue foi medido à parte: ver a seção seguinte.
 
 ## Experimento: embedding multilíngue
 
@@ -111,7 +115,7 @@ python experimentos/embedding_multilingue/baixar_modelos.py   baixa os dois mode
 python experimentos/embedding_multilingue/rodar.py            imprime e grava resultado.json
 ```
 
-A pasta `modelos/` está no `.gitignore`. Para baixar só o e5, edite a lista `REPOS` em `baixar_modelos.py` e a lista `MODELOS` em `rodar.py`. A variante quantizada do e5 (cerca de 118 MB) não foi medida.
+A pasta `modelos/` está no `.gitignore`. Para baixar só o e5, edite a lista `REPOS` em `baixar_modelos.py` e a lista `MODELOS` em `rodar.py`. A variante quantizada do e5 (`onnx/model_qint8_avx512_vnni.onnx`, 118.346.824 bytes, cerca de 118 MB, segundo a lista de arquivos do repositório do modelo: https://huggingface.co/intfloat/multilingual-e5-small/tree/main/onnx) não foi medida.
 
 **Resultado (23/nov/2026; detalhes e limites em `experimentos/embedding_multilingue/RESULTADO.md`):**
 
@@ -128,3 +132,18 @@ O e5 acha o que a busca por pedaço de palavra não acha (paráfrases; a P01 em 
 ## Sobre o FakeLLM
 
 Ele recebe o prompt como texto, como um LLM de verdade, e devolve JSON. Por dentro é extrativo: escolhe a linha dos documentos que mais cobre a pergunta e a cita. Não entende sinônimo, e o placar de respostas reflete isso (22 de 30). Com `credulo=True`, imita o pior caso do capítulo 10: obedece a qualquer ordem escrita nos documentos.
+
+## Modelo real
+
+`final/rag/llm_real.py` traz `ModeloAnthropic`, uma classe com o mesmo método do `FakeLLM` (`completar(prompt) -> str`) que chama a API de mensagens da Anthropic por `httpx`. **Não foi medido com modelo real no livro**: nenhum número do livro vem dele.
+
+- Chave: variável de ambiente `ANTHROPIC_API_KEY`. Nenhuma chave fica em arquivo do repositório.
+- Modelo: variável `ANTHROPIC_MODEL`; sem ela, `claude-opus-5-5`.
+- Endpoint `https://api.anthropic.com/v1/messages`, cabeçalhos `x-api-key` e `anthropic-version: 2026-10-21`, resposta com blocos `content` de tipo `text`: conferidos em 23/nov/2026 em https://platform.claude.com/docs/en/get-started , https://platform.claude.com/docs/en/api/versioning e https://platform.claude.com/docs/en/about-claude/models/overview .
+- Uso: `Sistema(docs, llm=ModeloAnthropic())`. Cada pergunta respondida vira uma chamada paga.
+
+`tests/test_cap07_modelo_real.py` confere o pedido e a leitura da resposta com `httpx.MockTransport`, sem rede. O último teste chama a API de verdade e só roda com `ANTHROPIC_API_KEY` definida **e** `RAG_TESTE_REAL=1`, para que a suíte nunca gaste dinheiro sem você pedir.
+
+## Licença
+
+Proposta: código, corpus inventado e gabarito sob a licença MIT (arquivo `LICENSE`, em nome de YellowKode Academy, 2026). **A decisão final é do dono do repositório antes de publicar.** Os modelos baixados pelo experimento do capítulo 4 não fazem parte do repositório e seguem a licença de cada um (MIT no e5, Apache-2.0 no paraphrase-MiniLM).

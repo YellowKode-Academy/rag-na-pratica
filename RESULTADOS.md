@@ -259,3 +259,13 @@ Fonte principal: `experimentos/embedding_multilingue/RESULTADO.md` e `resultado.
 
 **Conclusão**
 - O acervo inteiro no prompt: os 60 trechos do sistema somam 21.952 caracteres, 5.488 tokens pela estimativa de 4 caracteres por token (os 63 do corpus inteiro, 22.850 e 5.713). O prompt médio do RAG nas 28 respondidas tem 720: o acervo inteiro custaria perto de 8 vezes mais tokens de entrada por pergunta.
+
+
+## 13. Correções finais (23/nov/2026, depois das conferências 1 e 2)
+
+- **Adaptador para modelo real** (`final/rag/llm_real.py`, cap. 7): `ModeloAnthropic`, mesma interface do `FakeLLM`. **Não medido com modelo real**: nenhum número deste arquivo vem dele. Testes com `httpx.MockTransport` (pedido e leitura da resposta, sem rede) e um teste de integração que só roda com `ANTHROPIC_API_KEY` e `RAG_TESTE_REAL=1`. Endpoint, versão `2026-10-21` e modelo padrão `claude-opus-5-5` conferidos em platform.claude.com no mesmo dia.
+- **Carregador do corpus**: `ler_texto` lê o arquivo inteiro e, sem linha de origem ou título, tenta de novo uma vez depois de 0,2 s; se falhar, `ValueError` com o nome do arquivo. Reprodução da conferência 2 (um processo regravando `estatuto.md` em dois pedaços enquanto a suíte roda), 5 rodadas num clone: antes, "10 passed, 29 errors" com `AttributeError` sem nome de arquivo; depois, 0 erros de fixture, 1 rodada com tudo passando e 4 com 2 testes de número falhando (o arquivo lido pela metade já tinha cabeçalho e título, e nenhuma leitura distingue isso de um arquivo curto). Um `.md` sem cabeçalho na raiz: `ValueError: rascunho.md: ...`.
+- **Tempo do índice** (intro do livro): 7 montagens nesta máquina, de 67 a 126 ms; com as faixas anteriores (75 ms; 69 a 155 ms), o livro diz "menos de 0,2 segundo" nos três lugares.
+- **Fontes**: o MiniLM é marcado `language: en` no model card (https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2); a variante quantizada do e5 é `onnx/model_qint8_avx512_vnni.onnx`, 118.346.824 bytes (https://huggingface.co/intfloat/multilingual-e5-small/tree/main/onnx).
+- **Comentário do LSA**: "cada coluna é um eixo do SVD", no lugar de "tema latente", que o próprio cap. 4 mostra não existir neste corpus.
+- Nenhum número de qualidade mudou: `validar.py` TUDO OK, bancada igual.
